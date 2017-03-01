@@ -15,3 +15,7 @@ If you're at the Sanger Institute and want to use `wr` with OpenStack, you'll ne
 > ^m.*$
 
 It'll be easiest if you set this as the value of cloudflavor in your config file (~/.wr_config.yml).
+
+You'll probably also want to use Sanger's DNS IPs, to resolve local domains:
+
+    wr cloud deploy --network_dns "172.18.255.1,172.18.255.2,172.18.255.3"
