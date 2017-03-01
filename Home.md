@@ -16,7 +16,13 @@ If you're at the Sanger Institute and want to use `wr` with OpenStack, you'll ne
 
 You'll probably also want to use Sanger's DNS IPs, to resolve local domains.
 
-It'll be easiest if you set these in your config file (~/.wr_config.yml):
+It'll be easiest if you set these and other cloud options in your config file (~/.wr_config.yml):
 
     cloudflavor: "^m.*$"
-    networkdns: "172.18.255.1,172.18.255.2,172.18.255.3"
+    clouddns: "172.18.255.1,172.18.255.2,172.18.255.3"
+    # (the following are the defaults and don't need to be set)
+    cloudcidr: "192.168.0.0/18"
+    cloudgateway: "192.168.0.1"
+    cloudos: "Ubuntu Xenial"
+    clouduser: "ubuntu"
+    cloudram: 2048
