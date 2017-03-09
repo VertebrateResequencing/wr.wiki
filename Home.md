@@ -8,7 +8,7 @@ Using `wr` with OpenStack requires that you source your openstack rc file; see `
 
 `wr cloud deploy` has a default `--os`, but it may not be suitable for your particular installation of OpenStack. Don't forget that you can change the default by setting cloudos in your `wr` config file.
 
-If you run in to problems, the first thing to do is check your log file. By default this will be in `~/.wr_production/log` (or log.openstack for a cloud deployment).
+If you run in to problems, the first thing to do is check your log file. By default this will be `~/.wr_production/log` (or log.openstack for a cloud deployment).
 
 ### Sanger
 
