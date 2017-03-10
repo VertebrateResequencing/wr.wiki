@@ -28,3 +28,9 @@ It'll be easiest if you set these and other cloud options in your config file (~
     cloudos: "Ubuntu Xenial"
     clouduser: "ubuntu"
     cloudram: 2048
+
+If you use docker, you will have to configure it to not conflict with the Sanger's network or the network that wr will create for you. For example, the script you supply to `wr cloud deploy --script` might start:
+
+    sudo mkdir -p /etc/docker/
+    sudo bash -c "echo '{ \"bip\": \"192.168.3.3/24\", \"dns\": [\"8.8.8.8\",\"8.8.4.4\"], \"mtu\": 1400 }' > /etc/docker/daemon.json"
+    [further commands for installing docker]
