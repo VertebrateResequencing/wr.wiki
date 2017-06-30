@@ -51,7 +51,9 @@ You could (not requiring s3cmd be installed):
 
 Or even nicer:
 
-    echo 'myexe -i input.file > output.file' | wr add --mounts '[{"Targets":[{"Path":"inbucket/path"},{"Path":"outbucket/path","Write":true}]}]'
+    echo 'myexe -i input.file > output.file' | wr add --mounts '[{"Targets":[{"Path":"inbucket/path"},{"Path":"outbucket/path","Write":true,"Cache":true}]}]'
+
+Note that for direct use as an output directory like this, we have to enable caching on the writable target. Without caching we can only do serial writes and other things may not work as expected.
 
 You could have a text file with many of these short and sweet command lines, and specify the --mounts just once as an option to `wr add`. Performance will also be higher than using `s3cmd` or `s3fs` et al.
 
