@@ -80,3 +80,49 @@ Inside the npg-repository bucket you'll also find reference indexes for use by b
     --mounts '[{"Targets":[{"Path":"inbucket/path"},{"Path":"npg-repository/references/Homo_sapiens/GRCh38_15_noEBV/all/fasta"},{"Path":"npg-repository/references/Homo_sapiens/GRCh38_15_noEBV/all/samtools"}]}]'
 
 (Now your cmd will see Homo_sapiens.GRCh38_15_noEBV.fa and Homo_sapiens.GRCh38_15_noEBV.fa.fai in the current directory, along with your input files.)
+
+## iRODS @ Sanger
+
+If you need to process data in OpenStack that is stored in iRODS, your best bet is probably to copy the data to S3 first, and then use S3 mounts as described above.
+
+Because putting files in to S3 (ceph) happens at about 40MB/s from an OpenStack node but only about 20MB/s from a farm node (while reading from iRODS is a similar speed from both), you may prefer to do these copy jobs in OpenStack. That means bringing up instances with the iRODS clients installed and authentication sorted out.
+
+The following guide assumes you have non-interactive (non-Kerberos) authentication already configured and working on the farm.
+
+First, create a bash script with the commands neccessary to install the iRODS client, and enable resolution of Sanger's iRODS servers:
+
+irods.script:
+```
+wget -qO - https://packages.irods.org/irods-signing-key.asc | sudo apt-key add -
+echo "deb [arch=amd64] https://packages.irods.org/apt/ $(lsb_release -sc) main" | sudo tee /etc/apt/sources.list.d/renci-irods.list
+sudo apt-get update
+sudo apt-get install irods-icommands -y
+echo "search sanger.ac.uk internal.sanger.ac.uk" | sudo tee -a /etc/resolv.conf
+```
+
+Now create an OpenStack-specific version of the environment file that excludes any local paths:
+```
+grep -Ev "plugins|certificate" ~/.irods/irods_environment.json > ~/.irods/irods_environment.json.openstack
+```
+
+One time only, we need to create an OpenStack-specific iRODS authentication file:
+
+1. `wr cloud deploy --os "Ubuntu Trusty" --config_files '~/.irods/irods_environment.json.openstack:~/.irods/irods_environment.json' --script irods.script`
+2. `ssh -i ~/.wr_production/cloud_resources.openstack.key ubuntu@[ip address from step 1]`
+3. `iinit`
+4. [enter your password and then as quickly as possible - time is important - carry out steps 5-7]
+5. `exit`
+6. `sftp -i ~/.wr_production/cloud_resources.openstack.key ubuntu@[ip address from step 1]`
+7. `get .irods/.irodsA`
+8. `exit`
+9. `mv .irodsA ~/.irods/.irodsA.openstack`
+10. `wr cloud teardown`
+
+From now on, when we wish to do iRODS -> S3 copy jobs, we just have to be sure to copy over these irods files to the servers we create, and install the iRODS client on them (currently that means having to use Ubuntu Trusty, since that's what they have built the client for), eg.:
+
+1. `wr cloud deploy --os "Ubuntu Trusty" --config_files '~/.irods/irods_environment.json.openstack:~/.irods/irods_environment.json,~/.irods/.irodsA.openstack:~/.irods/.irodsA,~/.s3cfg' --script irods.script`
+2. `echo "iget /seq/123/123.bam" | wr add --mounts '[{"Targets":[{"Path":"s3seq/123/","Write":true,"Cache":true}]}]'`
+
+(Note that this doesn't work without caching turned on for the mount for some obscure reason.)
+
+(Alternatively the cloud_os and cloud_script options could be supplied during `wr add` just for the iRODS-requiring commands, and you could deploy your preferred OS; you'd still need the --config_files option though.)
