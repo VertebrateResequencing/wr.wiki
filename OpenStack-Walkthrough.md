@@ -241,13 +241,27 @@ Add the command for step 1:
 
     echo "samtools faidx yeast.fasta" | ./wr add -m 4G -i step1 -g samtools.faidx.yeast -e samtools.faidx.yeast --mounts '[{"Targets":[{"Path":"mybucket/inputs","Write":true}]}]'
 
+To explain the options given to `./wr add`:
+
+* `-m 4G` is our way of specifying that we think `samtools faidx` might need 4GB of memory to run. (If wr learns and knows better it will ignore this.)
+* `-i step1` is purely for display purposes: this command will show on the status webpage under the 'step1' heading.
+* `-g samtools.faidx.yeast` lets us specify a resource requirements group on which wr's resource usage learning will act. The next time we add any command with this same `-g`, wr will take in to account the actual resources used when it ran previous commands with that `-g`. We choose a name that we think we could use again on future commands, and that is specific enough that those future commands are likely to have the same resource requirements.
+* `-e samtools.faidx.yeast` lets us specify a dependency group. Other commands (such as our step 3 command, see later) will be able to refer to this group name to become dependent on this command completing.
+* `--mounts` takes the same value we used before when we used `./wr mount` to upload the input data. For this command, for convenience, we want the output files to be stored along side the reference fasta file.
+
 Add the command for step 2 (you don't have to wait for step 1 to complete):
 
     echo "bwa index yeast.fasta" | ./wr add -m 4G -i step2 -g bwa.index.yeast -e bwa.index.yeast --mounts '[{"Targets":[{"Path":"mybucket/inputs","Write":true}]}]'
 
-Add the command for step 3 (you don't have to wait, but note the -d option):
+Add the command for step 3 (agin, you don't have to wait):
 
     echo "bwa mem yeast.fasta y1.fastq y2.fastq | samtools sort -O bam -l 0 -T /tmp - | samtools view -T yeast.fasta -C -o yeast.cram -" | ./wr add -m 4G -i step3 -g bwatocram.yeast -d "samtools.faidx.yeast,bwa.index.yeast\tgroups" --mounts '[{"Targets":[{"Path":"mybucket/inputs"},{"Path":"mybucket/outputs","Write":true}]}]'
+
+To explain some of these `./wr add` options:
+
+* We don't bother setting an `-e` option since no commands in our workflow depend on this. Though, perhaps we ought to plan for the future and imagine that we might want to add commands that do depend on this, in which case we should add an `-e` option after all.
+* `-d "samtools.faidx.yeast,bwa.index.yeast\tgroups"` is how we specify that this command should wait until steps 1 and 2 complete.
+* The `--mounts` option here multiplexes 2 of our s3 bucket "directories" together. The first is our inputs directory, which is read-only. The second is our outputs directory, where we specify "Write":true. Any writes that our command carries out will end up in this S3 directory. (Reads could come from either, preferring those paths specified earliest.)
 
 Now watch wr's status web page (or use `./wr status`) to monitor your commands
 as they get run.
