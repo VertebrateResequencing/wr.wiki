@@ -2,6 +2,8 @@
 
 The [README.md](https://github.com/VertebrateResequencing/wr/blob/master/README.md) contains a basic starting guide for using `wr`, and as explained there, `wr` itself has detailed help texts for advanced usage.
 
+A complete from-scratch walkthrough of using wr in OpenStack to carry out a software workflow can be found [[here|OpenStack-Walkthrough]].
+
 ## Gotchas
 
 Using `wr` with OpenStack requires that you source your openstack rc file; see `wr cloud deploy -h`. One thing mentioned there and worth reiterating is that any URLs in the rc file should be IP addresses, not host names.
