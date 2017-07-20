@@ -37,7 +37,7 @@ Institute).
 
 ### OpenStack
 
-You will need the set of OS_* environment variables set that provide the
+You will need the set of OS_* environment variables defined; these provide the
 credentials for accessing your OpenStack system. If you don't already have these
 defined, ask your OpenStack administrator for details on how to access your
 "Horizon" web interface to OpenStack, for which you'll need a user name and
