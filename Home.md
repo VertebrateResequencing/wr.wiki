@@ -39,7 +39,7 @@ If you use docker, you will have to configure it to not conflict with the Sanger
 
 ## S3 Mounts
 
-`wr add` has a --mounts option that lets you mount S3 buckets prior to executing your commands. The mounts option can first be tested with `wr mount`. For this to work, you will need a working `~/.s3cfg` or `~/.aws/credentials` file: if a tool like `s3cmd` works for you, so will `wr mount`. Using --mounts on a cloud deployment will work automagically by copying over your s3 config file(s) to spawned servers.
+`wr add` has a --mounts option that lets you mount S3 buckets prior to executing your commands. The mounts option can first be tested with `wr mount`. For this to work, you will need a working `~/.s3cfg` or `~/.aws/credentials` file: if a tool like `s3cmd` works for you, so will `wr mount`. Using --mounts on a cloud deployment will work automagically by copying over your S3 config file(s) to spawned servers.
 
 Mounts can be done a number of different ways, and make the commands you add cleaner and simpler.
 
@@ -49,11 +49,11 @@ For example, instead of doing something like (on an image where s3cmd has been i
 
 You could (not requiring s3cmd be installed):
 
-    echo 'myexe -i inputs/input.file > outputs/output.file' | wr add --mounts '[{"Mount":"inputs","Targets":[{"Path":"inbucket/path"}]},{"Mount":"outputs","Targets":[{"Path":"outbucket/path","Write":true}]}]'
+    echo 'myexe -i inputs/input.file > outputs/output.file' | wr add --mount_json '[{"Mount":"inputs","Targets":[{"Path":"inbucket/path"}]},{"Mount":"outputs","Targets":[{"Path":"outbucket/path","Write":true}]}]'
 
 Or even nicer:
 
-    echo 'myexe -i input.file > output.file' | wr add --mounts '[{"Targets":[{"Path":"inbucket/path"},{"Path":"outbucket/path","Write":true,"Cache":true}]}]'
+    echo 'myexe -i input.file > output.file' | wr add --mounts 'ur:inbucket/path,cw:outbucket/path'
 
 (Note that for direct use as a working directory like this, we ought to enable caching on the writable target. Without caching we can only do serial writes and for more complicated commands things may not work as expected.)
 
@@ -61,17 +61,17 @@ You could have a text file with many of these short and sweet command lines, and
 
 If an individual command will read the same data multiple times, enable per-command caching (which gets deleted once the cmd completes):
 
-    --mounts '[{"Targets":[{"Path":"inbucket/path","Cache":true}]}]'
+    --mounts 'cr:inbucket/path'
 
 If multiple different commands could run on the same machine and access the same data, put the cache in a fixed location (where it won't ever get deleted by wr; be careful about doing this for writable mounts!; this is also slower than than the previous scenario if you don't read whole files):
 
-    --mounts '[{"Targets":[{"Path":"inbucket/path","CacheDir":"/tmp/mounts_cache"}]}]'
+    --mount_json '[{"Targets":[{"Path":"inbucket/path","CacheDir":"/tmp/mounts_cache"}]}]'
 
 ### Sanger
 
 NPG have put a public bucket together containing lots of reference-related files that you might want to use. Eg. If you will run samtools to do something with cram files you might:
 
-    --mounts '[{"Targets":[{"Path":"inbucket/path"},{"Path":"npg-repository","CacheDir":"/tmp/mounts_cache"}]}]'
+    --mount_json '[{"Targets":[{"Path":"inbucket/path"},{"Path":"npg-repository","CacheDir":"/tmp/mounts_cache"}]}]'
 
 And then in the JSON you supply to `wr add -f` say something like:
 
@@ -79,7 +79,7 @@ And then in the JSON you supply to `wr add -f` say something like:
 
 Inside the npg-repository bucket you'll also find reference indexes for use by bwa, samtools and other software. For tools like samtools that need the index file and the original fasta file in the same directory, you can take advantage of the multiplexing possible in --mounts:
 
-    --mounts '[{"Targets":[{"Path":"inbucket/path"},{"Path":"npg-repository/references/Homo_sapiens/GRCh38_15_noEBV/all/fasta"},{"Path":"npg-repository/references/Homo_sapiens/GRCh38_15_noEBV/all/samtools"}]}]'
+    --mounts 'ur:inbucket/path,cr:npg-repository/references/Homo_sapiens/GRCh38_15_noEBV/all/fasta,cr:npg-repository/references/Homo_sapiens/GRCh38_15_noEBV/all/samtools'
 
 (Now your cmd will see Homo_sapiens.GRCh38_15_noEBV.fa and Homo_sapiens.GRCh38_15_noEBV.fa.fai in the current directory, along with your input files.)
 
