@@ -224,7 +224,7 @@ To explain the options given to `./wr add`:
 
 * `-i uploads` is purely for display purposes: this command will show on the status webpage under the 'uploads' heading.
 * `-g curl` lets us specify a resource requirements group on which wr's resource usage learning will act. The next time we add any command with this same `-g`, wr will take in to account the actual resources used when it ran previous commands with that `-g`. We choose a name that we think we could use again on future commands, and that is specific enough that those future commands are likely to have the same resource requirements.
-* `-e SRR507778.fastqs.upload` lets us specify a dependency group. Other commands (such as our step 6 command, see later) will be able to refer to this group name to become dependent on this command completing.
+* `-e SRR507778.fastqs.upload` lets us specify a dependency group. Other commands (such as our step 6 command, see later) will be able to refer to this group name to become dependent on commands with this group having completed.
 * `--mounts` gives us a convenient way of specifying a particular S3 remote "sub-directory" (S3 is an object store and doesn't really have directories, but we can pretend it is like a normal POSIX filesystem with wr) as the working directory the curl command will run in. The first character 'u' means 'uncached', the second character 'w' means 'writeable', and the desired bucket and sub-directory comes after a colon. In this example we try to emulate the directory structure of the ftp site we're copying the fastq file from; note that these "directories" don't have to actually exist in our S3 bucket beforehand.
 
 Similarly, add the command for step 2:
