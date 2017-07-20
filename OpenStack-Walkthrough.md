@@ -231,7 +231,7 @@ Similarly, add the command for step 2:
 
     echo "perl -e 'system(q[curl -sS ftp://ftp.sra.ebi.ac.uk/vol1/fastq/SRR507/SRR507778/SRR507778_2.fastq.gz | gzip -d | head -100000 > SRR507778_2.fastq]) && die'" | ./wr add -i uploads -g curl -e SRR507778.fastqs.upload --mounts 'uw:mybucket/fastq/SRR507/SRR507778'
 
-Add the command for step 3, changing the remote "sub-directory" as and -e option as appropriate:
+Add the command for step 3, changing the remote "sub-directory" and -e option as appropriate:
 
     echo "curl -sS ftp://ftp.ensembl.org/pub/current_fasta/saccharomyces_cerevisiae/dna/Saccharomyces_cerevisiae.R64-1-1.dna_sm.toplevel.fa.gz | gzip -d > ref.fasta" | ./wr add -i uploads -g curl -e yeast.ref.upload --mounts 'uw:mybucket/refs/saccharomyces_cerevisiae'
 
