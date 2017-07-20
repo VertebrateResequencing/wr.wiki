@@ -168,7 +168,7 @@ Exit from the OpenStack server:
 
 Now, just to demonstrate that this will work when you haven't ssh'd to an
 OpenStack instance to manually install software, destroy all the OpenStack
-resourced previously created by the deploy:
+resources previously created by the deploy:
 
     ./wr cloud teardown
 
