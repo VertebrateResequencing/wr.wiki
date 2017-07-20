@@ -122,9 +122,7 @@ One time only, we need to create an OpenStack-specific iRODS authentication file
 
 From now on, when we wish to do iRODS -> S3 copy jobs, we just have to be sure to copy over these irods files to the servers we create, and install the iRODS client on them (currently that means having to use Ubuntu Trusty, since that's what they have built the client for), eg.:
 
-1. `wr cloud deploy --os "Ubuntu Trusty" --config_files '~/.irods/irods_environment.json.openstack:~/.irods/irods_environment.json,~/.irods/.irodsA.openstack:~/.irods/.irodsA,~/.s3cfg' --script irods.script`
-2. `echo "iget /seq/123/123.bam" | wr add --mounts '[{"Targets":[{"Path":"s3seq/123/","Write":true,"Cache":true}]}]'`
+1. `wr cloud deploy --config_files '~/.irods/irods_environment.json.openstack:~/.irods/irods_environment.json,~/.irods/.irodsA.openstack:~/.irods/.irodsA,~/.s3cfg'`
+2. `echo "iget /seq/123/123.bam" | wr add --mounts 'cw:s3seq/123' --cloud_os "Ubuntu Trusty" --cloud_script irods.script`
 
 (Note that this doesn't work without caching turned on for the mount for some obscure reason.)
-
-(Alternatively the cloud_os and cloud_script options could be supplied during `wr add` just for the iRODS-requiring commands, and you could deploy your preferred OS; you'd still need the --config_files option though.)
