@@ -210,7 +210,7 @@ with its built-in S3 mounting capability.
 In production you might generate the more complicated wr add JSON and specify
 all your commands in one go, but for this walkthrough we'll break this out in
 to 6 separate calls to `wr add` so we can use the simpler command line options.
-You do not have to wait for one command to complete before adding the next; just
+You do not have to wait for one step to complete before adding the command for the next; just
 do all 6 adds in quick succession and watch the progress on the status web page
 (or use `./wr status`).
 
