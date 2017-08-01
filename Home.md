@@ -125,4 +125,4 @@ From now on, when we wish to do iRODS -> S3 copy jobs, we just have to be sure t
 1. `wr cloud deploy --config_files '~/.irods/irods_environment.json.openstack:~/.irods/irods_environment.json,~/.irods/.irodsA.openstack:~/.irods/.irodsA,~/.s3cfg'`
 2. `echo "iget /seq/123/123.bam" | wr add --mounts 'cw:s3seq/123' --cloud_os "Ubuntu Trusty" --cloud_script irods.script`
 
-(Note that this doesn't work without caching turned on for the mount for some obscure reason.)
+(Note that this doesn't work without caching turned on because random writes are not supported without caching.)
