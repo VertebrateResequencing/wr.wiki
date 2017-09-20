@@ -117,4 +117,4 @@ A behaviour object has one of the these key:value pairs:
 * {"cleanup_all":true}
 * {"run":"unix command line"}
 
-Possible url query parameters define default properties of jobs, and have the same names as the properties of the "job" object above, except that "cmd" can't be supplied as a default. For dep_grps, deps and env, which normally take string array, provide a comma-separated string. mounts, on_failure, on_success and on_exit values should be supplied as url query escaped JSON strings.
+URL query parameters define default properties of jobs, and have the same names as the properties of the "job" object above, except that "cmd" can't be supplied as a default. For dep_grps, deps and env, which normally take string array, provide a comma-separated string. mounts, on_failure, on_success and on_exit values should be supplied as url query escaped JSON strings.
