@@ -88,28 +88,33 @@ Post a JSON string that describes an array of "job" objects with these propertie
 
 * **cmd=[string]** (required)
 * **cwd=[string]** (defaults to /tmp)
-* **cwd_matters=true**
-* **change_home=true**
-* **mounts=[query escaped JSON]** (as per the JSON accepted by `wr mount --mount_json`)
+* **cwd_matters=[boolean]**
+* **change_home=[boolean]**
+* **mounts=[slice of mount configs]** (as per the JSON accepted by `wr mount --mount_json`)
 * **req_grp=[string]**
-* **memory=[string]** (int followed by a unit, such as 1G for 1 Gigabyte)
-* **time=[string]** (int followed by a unit, such as 1h for 1 hour)
-* **cpus=[int]**
+* **memory=[string]** (int followed by a unit, such as 1G for 1 Gigabyte; defaults to 1G)
+* **time=[string]** (int followed by a unit, such as 1h for 1 hour; defaults to 1h)
+* **cpus=[int]** (defaults to 1)
 * **disk=[int]** (in Gigabytes)
 * **override=[int]** (in the range 0..2)
 * **priority=[int]** (in the range 0..255)
 * **retries=[int]** (in the range 0..255)
 * **rep_grp=[string]**
-* **dep_grps=[string]** (comma-seperated list)
-* **deps=[string]** (comma-seperated list)
-* **on_failure=[behaviour object]**
-* **on_success=[behaviour object]**
-* **on_exit=[behaviour object]**
-* **env=[string]** (comma-seperated list of key=value)
+* **dep_grps=[string array]**
+* **deps=[string array]**
+* **on_failure=[slice of behaviour objects]**
+* **on_success=[slice of behaviour objects**
+* **on_exit=[slice of behaviour objects]**
+* **env=[string array]**
 * **cloud_os=[string]**
 * **cloud_username=[string]**
 * **cloud_script=[string]** (path to local file)
-* **cloud_ram=[int]** (in Megabytes)
+* **cloud_ram=[int]** (in Megabytes; defaults to 1000)
 
-Possible url query parameters define default properties of jobs:
+A behaviour object has one of the these key:value pairs:
 
+* {"cleanup":true}
+* {"cleanup_all":true}
+* {"run":"unix command line"}
+
+Possible url query parameters define default properties of jobs, and have the same names as the properties of the "job" object above, except that "cmd" can't be supplied as a default. For dep_grps, deps and env, which normally take string array, provide a comma-separated string. mounts, on_failure, on_success and on_exit values should be supplied as url query escaped JSON strings.
