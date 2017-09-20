@@ -37,3 +37,13 @@ Get the status of particular jobs by their Keys:
 $ curl 'http://localhost:46408/rest/v1/jobs/58cef10e7a340c3b7fa09ea304a3cb98,ea4266bc0fc7dd493caeb2fff1963e4a'
 [{"Key":"58cef10e7a340c3b7fa09ea304a3cb98","RepGroup":"myid","DepGroups":null,"Dependencies":null,"Cmd":"sleep 5 && echo mymsg && false","State":"buried","Cwd":"/wr_cwd/5/8/c/ef10e7a340c3b7fa09ea304a3cb98230367222/cwd","CwdBase":"/tmp","HomeChanged":false,"Behaviours":"","Mounts":"","ExpectedRAM":100,"ExpectedTime":1800,"RequestedDisk":0,"Cores":2,"PeakRAM":5,"Exited":true,"Exitcode":1,"FailReason":"command exited non-zero","Pid":32051,"Host":"vr-2-2-02","Walltime":5.004527953,"CPUtime":0,"Started":1505901690,"Ended":1505901695,"StdErr":"","StdOut":"mymsg","Attempts":1,"Similar":0},{"Key":"ea4266bc0fc7dd493caeb2fff1963e4a","RepGroup":"myid","DepGroups":null,"Dependencies":null,"Cmd":"sleep 5","State":"complete","Cwd":"/wr_cwd/e/a/4/266bc0fc7dd493caeb2fff1963e4a112429081/cwd","CwdBase":"/tmp","HomeChanged":false,"Behaviours":"","Mounts":"","ExpectedRAM":100,"ExpectedTime":1800,"RequestedDisk":0,"Cores":1,"PeakRAM":6,"Exited":true,"Exitcode":0,"FailReason":"","Pid":32054,"Host":"vr-2-2-02","Walltime":5.00431672,"CPUtime":0,"Started":1505901690,"Ended":1505901695,"StdErr":"","StdOut":"","Attempts":1,"Similar":0}]
 ```
+
+# GET /rest/v1/jobs/
+
+Gets the status of jobs in the queue. With no identifier supplied, gets the status of all incomplete jobs in the queue. Alternatively, suffix a comma-separated list of identifiers (job rep groups or keys) to get the status of those jobs only (including complete ones).
+
+Possible url query parameters are:
+
+* **std=true** : retrieve any stdout/err of failed jobs
+* **limit=<int>** : group similar jobs together to reduce the number of objects returned
+* **state=delayed|ready|reserved|running|buried|dependent|complete** : only get the status of jobs in this state (ignored if using job keys for identifiers)
