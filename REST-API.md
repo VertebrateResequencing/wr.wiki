@@ -11,7 +11,7 @@ Add jobs to the queue with some defaults for the properties:
 $ wr manager start
 info: wr manager started on localhost:46407, pid 9046
 info: wr's web interface can be reached at http://localhost:46408
-$ curl -H "Content-Type: application/json" -X POST -d '[{"cmd":"sleep 5 && echo mymsg && false","rep_grp":"myid","memory":"5M"},{"cmd":"sleep 5","rep_grp":"myid","cpus":1}]' 'http://localhost:46408/rest/v1/jobs/?cpus=2&memory=3G&time=5s'
+$ curl -H "Content-Type: application/json" -X POST -d '[{"cmd":"sleep 5 && echo mymsg && false","memory":"5M"},{"cmd":"sleep 5","cpus":1}]' 'http://localhost:46408/rest/v1/jobs/?rep_grp=myid&cpus=2&memory=3G&time=5s'
 [{"Key":"58cef10e7a340c3b7fa09ea304a3cb98","RepGroup":"myid","DepGroups":null,"Dependencies":null,"Cmd":"sleep 5 && echo mymsg && false","State":"ready","Cwd":"","CwdBase":"/tmp","HomeChanged":false,"Behaviours":"","Mounts":"","ExpectedRAM":5,"ExpectedTime":5,"RequestedDisk":0,"Cores":2,"PeakRAM":0,"Exited":false,"Exitcode":0,"FailReason":"","Pid":0,"Host":"","Walltime":0,"CPUtime":0,"Started":-62135596800,"Ended":-62135596800,"StdErr":"","StdOut":"","Attempts":0,"Similar":0},{"Key":"ea4266bc0fc7dd493caeb2fff1963e4a","RepGroup":"myid","DepGroups":null,"Dependencies":null,"Cmd":"sleep 5","State":"ready","Cwd":"","CwdBase":"/tmp","HomeChanged":false,"Behaviours":"","Mounts":"","ExpectedRAM":3072,"ExpectedTime":5,"RequestedDisk":0,"Cores":1,"PeakRAM":0,"Exited":false,"Exitcode":0,"FailReason":"","Pid":0,"Host":"","Walltime":0,"CPUtime":0,"Started":-62135596800,"Ended":-62135596800,"StdErr":"","StdOut":"","Attempts":0,"Similar":0}]
 ```
 
