@@ -45,5 +45,5 @@ Gets the status of jobs in the queue. With no identifier supplied, gets the stat
 Possible url query parameters are:
 
 * **std=true** : retrieve any stdout/err of failed jobs
-* **limit=<int>** : group similar jobs together to reduce the number of objects returned
-* **state=delayed|ready|reserved|running|buried|dependent|complete** : only get the status of jobs in this state (ignored if using job keys for identifiers)
+* **limit=[int]** : group similar jobs together to reduce the number of objects returned, showing this number of jobs per group
+* **state=[delayed|ready|reserved|running|buried|dependent|complete]** : only get the status of jobs in this state (ignored if using job keys for identifiers)
