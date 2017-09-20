@@ -103,7 +103,7 @@ Post a JSON string that describes an array of "job" objects with these propertie
 * **dep_grps=[string array]**
 * **deps=[string array]**
 * **on_failure=[slice of behaviour objects]**
-* **on_success=[slice of behaviour objects**
+* **on_success=[slice of behaviour objects]**
 * **on_exit=[slice of behaviour objects]**
 * **env=[string array]**
 * **cloud_os=[string]**
