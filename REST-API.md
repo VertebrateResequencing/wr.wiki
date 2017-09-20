@@ -47,3 +47,69 @@ Possible url query parameters are:
 * **std=true** : retrieve any stdout/err of failed jobs
 * **limit=[int]** : group similar jobs together to reduce the number of objects returned, showing this number of jobs per group
 * **state=[delayed|ready|reserved|running|buried|dependent|complete]** : only get the status of jobs in this state (ignored if using job keys for identifiers)
+
+The server will return a JSON string describing an array of job status objects with these properties:
+
+* Key           string
+* RepGroup      string
+* DepGroups     []string
+* Dependencies  []string
+* Cmd           string
+* State         JobState
+* Cwd           string
+* CwdBase       string
+* HomeChanged   bool
+* Behaviours    string
+* Mounts        string
+* ExpectedRAM   int (Megabytes)
+* ExpectedTime  float64 (seconds)
+* RequestedDisk int (Gigabytes)
+* Cores         int
+* PeakRAM       int
+* Exited        bool
+* Exitcode      int
+* FailReason    string
+* Pid           int
+* Host          string
+* Walltime      float64
+* CPUtime       float64
+* Started       int64
+* Ended         int64
+* StdErr        string
+* StdOut        string
+* Attempts      uint32
+* Similar       int
+
+# POST /rest/v1/jobs/
+
+Add jobs to the queue.
+
+Post a JSON string that describes an array of "job" objects with these properties, one for each job you wish to add:
+
+* **cmd=[string]** (required)
+* **cwd=[string]** (defaults to /tmp)
+* **cwd_matters=true**
+* **change_home=true**
+* **mounts=[query escaped JSON]** (as per the JSON accepted by `wr mount --mount_json`)
+* **req_grp=[string]**
+* **memory=[string]** (int followed by a unit, such as 1G for 1 Gigabyte)
+* **time=[string]** (int followed by a unit, such as 1h for 1 hour)
+* **cpus=[int]**
+* **disk=[int]** (in Gigabytes)
+* **override=[int]** (in the range 0..2)
+* **priority=[int]** (in the range 0..255)
+* **retries=[int]** (in the range 0..255)
+* **rep_grp=[string]**
+* **dep_grps=[string]** (comma-seperated list)
+* **deps=[string]** (comma-seperated list)
+* **on_failure=[behaviour object]**
+* **on_success=[behaviour object]**
+* **on_exit=[behaviour object]**
+* **env=[string]** (comma-seperated list of key=value)
+* **cloud_os=[string]**
+* **cloud_username=[string]**
+* **cloud_script=[string]** (path to local file)
+* **cloud_ram=[int]** (in Megabytes)
+
+Possible url query parameters define default properties of jobs:
+
