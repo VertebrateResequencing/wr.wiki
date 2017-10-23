@@ -46,7 +46,7 @@ Possible url query parameters are:
 
 * **std=true** : retrieve any stdout/err of failed jobs
 * **limit=[int]** : group similar jobs together to reduce the number of objects returned, showing this number of jobs per group
-* **state=[delayed|ready|reserved|running|buried|dependent|complete]** : only get the status of jobs in this state (ignored if using job keys for identifiers)
+* **state=[delayed|ready|reserved|running|lost|buried|dependent|complete]** : only get the status of jobs in this state (ignored if using job keys for identifiers)
 
 The server will return a JSON string describing an array of job status objects with these properties:
 
