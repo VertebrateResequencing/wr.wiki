@@ -121,7 +121,7 @@ URL query parameters define default properties of jobs, and have the same names 
 
 # GET /rest/v1/warnings/
 
-Get any warnings produced when trying to use the scheduler. These are not explicitly tied to particular jobs, though it is typically in attempting to schedule jobs to run that warnings occur.
+Get any warnings produced when trying to use the scheduler. These are not explicitly tied to particular jobs, though it is typically in attempting to schedule jobs to run that warnings occur. There is currently no standard format for the warnings: they are free-form text.
 
 The server will return a JSON string describing an array of warning objects with these properties:
 
