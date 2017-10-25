@@ -152,3 +152,5 @@ Otherwise, there's a possibility that the server will later come back to life, i
 # DELETE /rest/v1/servers/?id=[badserver.ID]
 
 Confirm that one of the servers reported by GET is dead. If it still exists, wr will try to terminate it. The id parameter is required.
+
+(This will only act on servers that wr already thinks are bad.)
