@@ -118,3 +118,16 @@ A behaviour object has one of the these key:value pairs:
 * {"run":"unix command line"}
 
 URL query parameters define default properties of jobs, and have the same names as the properties of the "job" object above, except that "cmd" can't be supplied as a default. For dep_grps, deps and env, which normally take string array, provide a comma-separated string. mounts, on_failure, on_success and on_exit values should be supplied as url query escaped JSON strings.
+
+# GET /rest/v1/warnings/
+
+Get any warnings produced when trying to use the scheduler. These are not explicitly tied to particular jobs, though it is typically in attempting to schedule jobs to run that warnings occur.
+
+The server will return a JSON string describing an array of warning objects with these properties:
+
+* Msg           string (unique amongst the objects in the array)
+* FirstDate     int64 (date that the Msg was first sent in seconds since unix epoch)
+* LastDate      int64 (date that the Msg was last sent in seconds since unix epoch)
+* Count         int (number of times the message has been sent since your last GET)
+
+In wr's web interface, messages have to be manually "dismissed" by the user or they won't go away. By contrast, the act of GETting this url will "dismiss" the messages, ie. delete them.
