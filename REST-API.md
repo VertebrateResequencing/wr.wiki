@@ -142,9 +142,13 @@ The server will return a JSON string describing an array of "bad server" objects
 * Name    string
 * IP      string
 * Date    int64 (the date that the server went bad in seconds since Unix epoch)
-* IsBad   bool
+* IsBad   bool (always true, except via the websocket)
 * Problem string
 
-If Problem is a non-blank string, then wr will never try to re-use the server and you should DELETE it after investigating it if desired.
+If Problem is a non-blank string, then wr will never try to re-use the server and you should DELETE it (after investigating it if desired).
 
-If IsBad is true there's a possibility that the server will later come back to life, in which case a subsequent GET will include a "bad server" object with the same ID, but IsBad false. You can DELETE these to clear them out from displaying in further GETs - they won't be terminated.
+Otherwise, there's a possibility that the server will later come back to life, in which case a subsequent GET will no longer include a "bad server" object with that ID.
+
+# DELETE /rest/v1/servers/?id=[badserver.ID]
+
+Confirm that one of the servers reported by GET is dead. If it still exists, wr will try to terminate it. The id parameter is required.
