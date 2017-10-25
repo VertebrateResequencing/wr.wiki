@@ -131,3 +131,20 @@ The server will return a JSON string describing an array of warning objects with
 * Count         int (number of times the message has been sent since your last GET)
 
 In wr's web interface, messages have to be manually "dismissed" by the user or they won't go away. By contrast, the act of GETting this url will "dismiss" the messages, ie. delete them.
+
+# GET /rest/v1/servers/
+
+For cloud deployments that are spawning servers, get the details of any servers that can no longer be ssh'd to and thus seem dead.
+
+The server will return a JSON string describing an array of "bad server" objects with these properties:
+
+* ID      string
+* Name    string
+* IP      string
+* Date    int64 (the date that the server went bad in seconds since Unix epoch)
+* IsBad   bool
+* Problem string
+
+If Problem is a non-blank string, then wr will never try to re-use the server and you should DELETE it after investigating it if desired.
+
+If IsBad is true there's a possibility that the server will later come back to life, in which case a subsequent GET will include a "bad server" object with the same ID, but IsBad false. You can DELETE these to clear them out from displaying in further GETs - they won't be terminated.
