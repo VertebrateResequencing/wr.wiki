@@ -67,6 +67,8 @@ If multiple different commands could run on the same machine and access the same
 
     --mount_json '[{"Targets":[{"Path":"inbucket/path","CacheDir":"/tmp/mounts_cache"}]}]'
 
+**NB**: Do not try and mount them at the same location: it won't work! Give them unique mount points, but the same cache location.
+
 ### Sanger
 
 NPG have put a public bucket together containing lots of reference-related files that you might want to use. Eg. If you will run samtools to do something with cram files you might:
