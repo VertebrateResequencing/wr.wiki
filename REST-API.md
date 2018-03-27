@@ -66,6 +66,7 @@ The server will return a JSON string describing an array of job status objects w
 * RequestedDisk int (Gigabytes)
 * Cores         int
 * PeakRAM       int
+* OtherRequests []string
 * Exited        bool
 * Exitcode      int
 * FailReason    string
@@ -106,6 +107,7 @@ Post a JSON string that describes an array of "job" objects with these propertie
 * **on_success=[slice of behaviour objects]**
 * **on_exit=[slice of behaviour objects]**
 * **env=[string array]**
+* **cloud_flavor=[string]**
 * **cloud_os=[string]**
 * **cloud_username=[string]**
 * **cloud_script=[string]** (path to local file)
