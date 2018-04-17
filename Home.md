@@ -6,7 +6,7 @@ A complete from-scratch walkthrough of using wr in OpenStack to carry out a soft
 
 ## Gotchas
 
-Using `wr` with OpenStack requires that you source your openstack rc file; see `wr cloud deploy -h`. One thing mentioned there and worth reiterating is that any URLs in the rc file should be IP addresses, not host names.
+Using `wr` with OpenStack requires that you source your openstack rc file; see `wr cloud deploy -h`.
 
 `wr cloud deploy` has a default `--os`, but it may not be suitable for your particular installation of OpenStack. Don't forget that you can change the default by setting cloudos in your `wr` config file.
 
