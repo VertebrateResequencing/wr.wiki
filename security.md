@@ -1,5 +1,3 @@
-# Security
-
 All of wr manager's interfaces (CLI, web interface and REST API) use TLS for security, preventing any information sent over the network from being read by others. This is important because, amongst other things, wr passes your environment variables around so that the commands you want to run will work as expected. Your set of environment variables might include passwords and other sensitive information.
 
 To make it easy to use wr, by default, the first time you `wr manager start`, wr will create a CA certificate and use it to sign the server certificate that your browser, CLI and REST API need to trust. Trust in the server certificate is gained by trusting the CA certificate.
