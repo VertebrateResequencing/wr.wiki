@@ -1,7 +1,7 @@
 Normally you use the `wr` sub-commands on the command line or status web interface to interact with wr's job queue.
 Alternatively you could write your own clients in go, using the jobqueue API directly. This would give you the maximum performance and the full feature set.
 
-For clients written in other languages, however, you can use wr's REST API, sending and receiving JSON over HTTP. The REST API is quite limited at the moment. If you find you need more functionality, please submit an issue.
+For clients written in other languages, however, you can use wr's REST API, sending and receiving JSON over HTTPS. The REST API is quite limited at the moment. If you find you need more functionality, please submit an issue.
 
 # Quick Start
 
@@ -9,10 +9,12 @@ Add jobs to the queue with some defaults for the properties:
 
 ``` console
 $ wr manager start
-info: wr manager started on localhost:46407, pid 9046
-info: wr's web interface can be reached at http://localhost:46408
-$ curl -H "Content-Type: application/json" -X POST -d '[{"cmd":"sleep 5 && echo mymsg && false","memory":"5M"},{"cmd":"sleep 5","cpus":1}]' 'http://localhost:46408/rest/v1/jobs/?rep_grp=myid&cpus=2&memory=3G&time=5s'
-[{"Key":"58cef10e7a340c3b7fa09ea304a3cb98","RepGroup":"myid","DepGroups":null,"Dependencies":null,"Cmd":"sleep 5 && echo mymsg && false","State":"ready","Cwd":"","CwdBase":"/tmp","HomeChanged":false,"Behaviours":"","Mounts":"","ExpectedRAM":5,"ExpectedTime":5,"RequestedDisk":0,"Cores":2,"PeakRAM":0,"Exited":false,"Exitcode":0,"FailReason":"","Pid":0,"Host":"","Walltime":0,"CPUtime":0,"Started":-62135596800,"Ended":-62135596800,"StdErr":"","StdOut":"","Attempts":0,"Similar":0},{"Key":"ea4266bc0fc7dd493caeb2fff1963e4a","RepGroup":"myid","DepGroups":null,"Dependencies":null,"Cmd":"sleep 5","State":"ready","Cwd":"","CwdBase":"/tmp","HomeChanged":false,"Behaviours":"","Mounts":"","ExpectedRAM":3072,"ExpectedTime":5,"RequestedDisk":0,"Cores":1,"PeakRAM":0,"Exited":false,"Exitcode":0,"FailReason":"","Pid":0,"Host":"","Walltime":0,"CPUtime":0,"Started":-62135596800,"Ended":-62135596800,"StdErr":"","StdOut":"","Attempts":0,"Similar":0}]
+info: wr manager started on localhost:11301, pid 9046
+info: wr's web interface can be reached at http://localhost:11302/?token=Mbg3vfN0xo-BrabfkdX-3u_s4X4BoKwXNQOGyzmiCzM
+
+$ https_proxy='' curl --cacert ~/.wr_production/ca.pem -H "Content-Type: application/json" -H "Authorization: Bearer Mbg3vfN0xo-BrabfkdX-3u_s4X4BoKwXNQOGyzmiCzM" -X POST -d '[{"cmd":"sleep 5 && echo mymsg && false","memory":"5M"},{"cmd":"sleep 5","cpus":1}]' 'https://localhost:11302/rest/v1/jobs/?rep_grp=myid&cpus=2&memory=3G&time=5s'
+
+[{"Key":"58cef10e7a340c3b7fa09ea304a3cb98","RepGroup":"myid","DepGroups":null,"Dependencies":null,"Cmd":"sleep 5 && echo mymsg && false","State":"ready","Cwd":"","CwdBase":"/tmp","HomeChanged":false,"Behaviours":"","Mounts":"","ExpectedRAM":5,"ExpectedTime":5,"RequestedDisk":0,"OtherRequests":null,"Cores":2,"PeakRAM":0,"Exited":false,"Exitcode":0,"FailReason":"","Pid":0,"Host":"","HostID":"","HostIP":"","Walltime":0,"CPUtime":0,"Started":-62135596800,"Ended":-62135596800,"StdErr":"","StdOut":"","Env":null,"Attempts":0,"Similar":0},{"Key":"ea4266bc0fc7dd493caeb2fff1963e4a","RepGroup":"myid","DepGroups":null,"Dependencies":null,"Cmd":"sleep 5","State":"ready","Cwd":"","CwdBase":"/tmp","HomeChanged":false,"Behaviours":"","Mounts":"","ExpectedRAM":3072,"ExpectedTime":5,"RequestedDisk":0,"OtherRequests":null,"Cores":1,"PeakRAM":0,"Exited":false,"Exitcode":0,"FailReason":"","Pid":0,"Host":"","HostID":"","HostIP":"","Walltime":0,"CPUtime":0,"Started":-62135596800,"Ended":-62135596800,"StdErr":"","StdOut":"","Env":null,"Attempts":0,"Similar":0}]
 ```
 
 [ 5 seconds later... ]
@@ -20,23 +22,34 @@ $ curl -H "Content-Type: application/json" -X POST -d '[{"cmd":"sleep 5 && echo 
 Get the status of all incomplete jobs:
 
 ``` console
-$ curl http://localhost:46408/rest/v1/jobs/
-[{"Key":"58cef10e7a340c3b7fa09ea304a3cb98","RepGroup":"myid","DepGroups":null,"Dependencies":null,"Cmd":"sleep 5 && echo mymsg && false","State":"buried","Cwd":"/wr_cwd/5/8/c/ef10e7a340c3b7fa09ea304a3cb98230367222/cwd","CwdBase":"/tmp","HomeChanged":false,"Behaviours":"","Mounts":"","ExpectedRAM":100,"ExpectedTime":1800,"RequestedDisk":0,"Cores":2,"PeakRAM":5,"Exited":true,"Exitcode":1,"FailReason":"command exited non-zero","Pid":32051,"Host":"vr-2-2-02","Walltime":5.004527953,"CPUtime":0,"Started":1505901690,"Ended":1505901695,"StdErr":"","StdOut":"","Attempts":1,"Similar":0}]
+$ https_proxy='' curl --cacert ~/.wr_production/ca.pem -H "Authorization: Bearer Mbg3vfN0xo-BrabfkdX-3u_s4X4BoKwXNQOGyzmiCzM" https://localhost:11302/rest/v1/jobs/
+
+[{"Key":"58cef10e7a340c3b7fa09ea304a3cb98","RepGroup":"myid","DepGroups":null,"Dependencies":null,"Cmd":"sleep 5 && echo mymsg && false","State":"buried","Cwd":"/wr_cwd/5/8/c/ef10e7a340c3b7fa09ea304a3cb98591997052/cwd","CwdBase":"/tmp","HomeChanged":false,"Behaviours":"","Mounts":"","ExpectedRAM":5,"ExpectedTime":5,"RequestedDisk":0,"OtherRequests":null,"Cores":2,"PeakRAM":13,"Exited":true,"Exitcode":1,"FailReason":"command exited non-zero","Pid":25927,"Host":"vr-2-2-02","HostID":"","HostIP":"172.17.27.150","Walltime":5.002266249,"CPUtime":0,"Started":1524225096,"Ended":1524225101,"StdErr":"","StdOut":"","Env":null,"Attempts":1,"Similar":0}]
 ```
 
 Get the status of all jobs within a given reporting group:
 
 ``` console
-$ curl 'http://localhost:46408/rest/v1/jobs/myid?std=true'
-[{"Key":"58cef10e7a340c3b7fa09ea304a3cb98","RepGroup":"myid","DepGroups":null,"Dependencies":null,"Cmd":"sleep 5 && echo mymsg && false","State":"buried","Cwd":"/wr_cwd/5/8/c/ef10e7a340c3b7fa09ea304a3cb98230367222/cwd","CwdBase":"/tmp","HomeChanged":false,"Behaviours":"","Mounts":"","ExpectedRAM":100,"ExpectedTime":1800,"RequestedDisk":0,"Cores":2,"PeakRAM":5,"Exited":true,"Exitcode":1,"FailReason":"command exited non-zero","Pid":32051,"Host":"vr-2-2-02","Walltime":5.004527953,"CPUtime":0,"Started":1505901690,"Ended":1505901695,"StdErr":"","StdOut":"mymsg","Attempts":1,"Similar":0},{"Key":"ea4266bc0fc7dd493caeb2fff1963e4a","RepGroup":"myid","DepGroups":null,"Dependencies":null,"Cmd":"sleep 5","State":"complete","Cwd":"/wr_cwd/e/a/4/266bc0fc7dd493caeb2fff1963e4a112429081/cwd","CwdBase":"/tmp","HomeChanged":false,"Behaviours":"","Mounts":"","ExpectedRAM":100,"ExpectedTime":1800,"RequestedDisk":0,"Cores":1,"PeakRAM":6,"Exited":true,"Exitcode":0,"FailReason":"","Pid":32054,"Host":"vr-2-2-02","Walltime":5.00431672,"CPUtime":0,"Started":1505901690,"Ended":1505901695,"StdErr":"","StdOut":"","Attempts":1,"Similar":0}]
+$ https_proxy='' curl --cacert ~/.wr_production/ca.pem -H "Authorization: Bearer Mbg3vfN0xo-BrabfkdX-3u_s4X4BoKwXNQOGyzmiCzM" 'https://localhost:11302/rest/v1/jobs/myid?std=true'
+
+[{"Key":"58cef10e7a340c3b7fa09ea304a3cb98","RepGroup":"myid","DepGroups":null,"Dependencies":null,"Cmd":"sleep 5 && echo mymsg && false","State":"buried","Cwd":"/wr_cwd/5/8/c/ef10e7a340c3b7fa09ea304a3cb98591997052/cwd","CwdBase":"/tmp","HomeChanged":false,"Behaviours":"","Mounts":"","ExpectedRAM":5,"ExpectedTime":5,"RequestedDisk":0,"OtherRequests":null,"Cores":2,"PeakRAM":13,"Exited":true,"Exitcode":1,"FailReason":"command exited non-zero","Pid":25927,"Host":"vr-2-2-02","HostID":"","HostIP":"172.17.27.150","Walltime":5.002266249,"CPUtime":0,"Started":1524225096,"Ended":1524225101,"StdErr":"","StdOut":"mymsg","Env":null,"Attempts":1,"Similar":0},{"Key":"ea4266bc0fc7dd493caeb2fff1963e4a","RepGroup":"myid","DepGroups":null,"Dependencies":null,"Cmd":"sleep 5","State":"complete","Cwd":"/wr_cwd/e/a/4/266bc0fc7dd493caeb2fff1963e4a234007716/cwd","CwdBase":"/tmp","HomeChanged":false,"Behaviours":"","Mounts":"","ExpectedRAM":3072,"ExpectedTime":5,"RequestedDisk":0,"OtherRequests":null,"Cores":1,"PeakRAM":13,"Exited":true,"Exitcode":0,"FailReason":"","Pid":25940,"Host":"vr-2-2-02","HostID":"","HostIP":"172.17.27.150","Walltime":5.001559525,"CPUtime":0,"Started":1524225096,"Ended":1524225101,"StdErr":"","StdOut":"","Env":null,"Attempts":1,"Similar":0}]
 ```
 
 Get the status of particular jobs by their Keys:
 
 ``` console
-$ curl 'http://localhost:46408/rest/v1/jobs/58cef10e7a340c3b7fa09ea304a3cb98,ea4266bc0fc7dd493caeb2fff1963e4a'
-[{"Key":"58cef10e7a340c3b7fa09ea304a3cb98","RepGroup":"myid","DepGroups":null,"Dependencies":null,"Cmd":"sleep 5 && echo mymsg && false","State":"buried","Cwd":"/wr_cwd/5/8/c/ef10e7a340c3b7fa09ea304a3cb98230367222/cwd","CwdBase":"/tmp","HomeChanged":false,"Behaviours":"","Mounts":"","ExpectedRAM":100,"ExpectedTime":1800,"RequestedDisk":0,"Cores":2,"PeakRAM":5,"Exited":true,"Exitcode":1,"FailReason":"command exited non-zero","Pid":32051,"Host":"vr-2-2-02","Walltime":5.004527953,"CPUtime":0,"Started":1505901690,"Ended":1505901695,"StdErr":"","StdOut":"mymsg","Attempts":1,"Similar":0},{"Key":"ea4266bc0fc7dd493caeb2fff1963e4a","RepGroup":"myid","DepGroups":null,"Dependencies":null,"Cmd":"sleep 5","State":"complete","Cwd":"/wr_cwd/e/a/4/266bc0fc7dd493caeb2fff1963e4a112429081/cwd","CwdBase":"/tmp","HomeChanged":false,"Behaviours":"","Mounts":"","ExpectedRAM":100,"ExpectedTime":1800,"RequestedDisk":0,"Cores":1,"PeakRAM":6,"Exited":true,"Exitcode":0,"FailReason":"","Pid":32054,"Host":"vr-2-2-02","Walltime":5.00431672,"CPUtime":0,"Started":1505901690,"Ended":1505901695,"StdErr":"","StdOut":"","Attempts":1,"Similar":0}]
+$ https_proxy='' curl --cacert ~/.wr_production/ca.pem -H "Authorization: Bearer Mbg3vfN0xo-BrabfkdX-3u_s4X4BoKwXNQOGyzmiCzM" 'https://localhost:11302/rest/v1/jobs/58cef10e7a340c3b7fa09ea304a3cb98,ea4266bc0fc7dd493caeb2fff1963e4a'
+
+[{"Key":"58cef10e7a340c3b7fa09ea304a3cb98","RepGroup":"myid","DepGroups":null,"Dependencies":null,"Cmd":"sleep 5 && echo mymsg && false","State":"buried","Cwd":"/wr_cwd/5/8/c/ef10e7a340c3b7fa09ea304a3cb98591997052/cwd","CwdBase":"/tmp","HomeChanged":false,"Behaviours":"","Mounts":"","ExpectedRAM":5,"ExpectedTime":5,"RequestedDisk":0,"OtherRequests":null,"Cores":2,"PeakRAM":13,"Exited":true,"Exitcode":1,"FailReason":"command exited non-zero","Pid":25927,"Host":"vr-2-2-02","HostID":"","HostIP":"172.17.27.150","Walltime":5.002266249,"CPUtime":0,"Started":1524225096,"Ended":1524225101,"StdErr":"","StdOut":"","Env":null,"Attempts":1,"Similar":0},{"Key":"ea4266bc0fc7dd493caeb2fff1963e4a","RepGroup":"myid","DepGroups":null,"Dependencies":null,"Cmd":"sleep 5","State":"complete","Cwd":"/wr_cwd/e/a/4/266bc0fc7dd493caeb2fff1963e4a234007716/cwd","CwdBase":"/tmp","HomeChanged":false,"Behaviours":"","Mounts":"","ExpectedRAM":3072,"ExpectedTime":5,"RequestedDisk":0,"OtherRequests":null,"Cores":1,"PeakRAM":13,"Exited":true,"Exitcode":0,"FailReason":"","Pid":25940,"Host":"vr-2-2-02","HostID":"","HostIP":"172.17.27.150","Walltime":5.001559525,"CPUtime":0,"Started":1524225096,"Ended":1524225101,"StdErr":"","StdOut":"","Env":null,"Attempts":1,"Similar":0}]
 ```
+
+# Security
+
+All requests must be via https. http queries return nothing. By default, wr generates its own self-signed certificate, as well as its own CA, and your client can gain trust in wr's certificate by adding `~/.wr_production/ca.pem` to the list of root CAs to check. To you use your own certificates, see the [security guide](security).
+
+To authenticate you must provide an `Authorization: Bearer` header with the token that `wr manager start` tells you about. This token is also stored, by default, in the file `~/.wr_production/client.token`.
+
+See the Quick Start above for examples of providing both of these.
 
 # GET /rest/v1/jobs/
 
