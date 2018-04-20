@@ -45,7 +45,7 @@ $ https_proxy='' curl --cacert ~/.wr_production/ca.pem -H "Authorization: Bearer
 
 # Security
 
-All requests must be via https. http queries return nothing. By default, wr generates its own self-signed certificate, as well as its own CA, and your client can gain trust in wr's certificate by adding `~/.wr_production/ca.pem` to the list of root CAs to check. To you use your own certificates, see the [security guide](security).
+All requests must be via https. http queries return nothing. By default, wr generates its own self-signed certificate, as well as its own CA, and your client can gain trust in wr's certificate by adding `~/.wr_production/ca.pem` to the list of root CAs to check. To you use your own certificates, see the [security guide](Security).
 
 To authenticate you must provide an `Authorization: Bearer` header with the token that `wr manager start` tells you about. This token is also stored, by default, in the file `~/.wr_production/client.token`.
 
