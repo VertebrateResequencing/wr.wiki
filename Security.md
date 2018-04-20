@@ -42,4 +42,4 @@ It is also presented to you when you're told how to access the web interface, fo
 
 The REST API guide tells you how to supply the token when using that.
 
-Note that anyone you give the token to, or anyone you enable to read the token file, has access to your manager. If there's some kind of security breach and you need to "revoke" a token that's been shared, simply stop and restart the manager.
+Note that anyone you give the token to, or anyone you enable to read the token file, has access to your manager (if they have network access to where it is running). If there's some kind of security breach and you need to "revoke" a token that's been shared, simply stop and restart the manager.
