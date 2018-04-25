@@ -144,11 +144,11 @@ When you add jobs you can specify the path to a "cloud_script", but the file mus
 To specify a path relative to the home directory, you can use tilda. Eg:
 
 ``` console
-$ https_proxy='' curl --cacert ~/.wr_development/ca.pem https://localhost:11302/rest/v1/upload/?path=~/my_cloud_script -H "Authorization: Bearer Mbg3vfN0xo-BrabfkdX-3u_s4X4BoKwXNQOGyzmiCz" --upload-file my_cloud_script
+$ https_proxy='' curl --cacert ~/.wr_production/ca.pem https://localhost:11302/rest/v1/upload/?path=~/my_cloud_script -H "Authorization: Bearer Mbg3vfN0xo-BrabfkdX-3u_s4X4BoKwXNQOGyzmiCz" --upload-file my_cloud_script
 
 {"path":"/home/ubuntu/my_cloud_script"}
 
-$ https_proxy='' curl --cacert ~/.wr_development/ca.pem https://localhost:11302/rest/v1/jobs/ -H "Content-Type: application/json" -H "Authorization: Bearer Mbg3vfN0xo-BrabfkdX-3u_s4X4BoKwXNQOGyzmiCz" -X POST -d '[{"cmd":"cat /tmp/file_created_by_my_cloud_script","cloud_script":"~/my_cloud_script"}]'
+$ https_proxy='' curl --cacert ~/.wr_production/ca.pem https://localhost:11302/rest/v1/jobs/ -H "Content-Type: application/json" -H "Authorization: Bearer Mbg3vfN0xo-BrabfkdX-3u_s4X4BoKwXNQOGyzmiCz" -X POST -d '[{"cmd":"cat /tmp/file_created_by_my_cloud_script","cloud_script":"~/my_cloud_script"}]'
 ```
 
 Possible url query parameters are:
