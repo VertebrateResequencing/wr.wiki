@@ -10,7 +10,7 @@ Add jobs to the queue with some defaults for the properties:
 ``` console
 $ wr manager start
 info: wr manager started on localhost:11301, pid 9046
-info: wr's web interface can be reached at http://localhost:11302/?token=Mbg3vfN0xo-BrabfkdX-3u_s4X4BoKwXNQOGyzmiCzM
+info: wr's web interface can be reached at https://localhost:11302/?token=Mbg3vfN0xo-BrabfkdX-3u_s4X4BoKwXNQOGyzmiCzM
 
 $ https_proxy='' curl --cacert ~/.wr_production/ca.pem -H "Content-Type: application/json" -H "Authorization: Bearer Mbg3vfN0xo-BrabfkdX-3u_s4X4BoKwXNQOGyzmiCzM" -X POST -d '[{"cmd":"sleep 5 && echo mymsg && false","memory":"5M"},{"cmd":"sleep 5","cpus":1}]' 'https://localhost:11302/rest/v1/jobs/?rep_grp=myid&cpus=2&memory=3G&time=5s'
 
@@ -124,7 +124,7 @@ Post a JSON string that describes an array of "job" objects with these propertie
 * **cloud_flavor=[string]**
 * **cloud_os=[string]**
 * **cloud_username=[string]**
-* **cloud_script=[string]** (path to local file)
+* **cloud_script=[string]** (path to file on the machine where the manager is running; see the upload endpoint)
 * **cloud_ram=[int]** (in Megabytes; defaults to 1000)
 
 A behaviour object has one of the these key:value pairs:
@@ -134,6 +134,28 @@ A behaviour object has one of the these key:value pairs:
 * {"run":"unix command line"}
 
 URL query parameters define default properties of jobs, and have the same names as the properties of the "job" object above, except that "cmd" can't be supplied as a default. For dep_grps, deps and env, which normally take string array, provide a comma-separated string. mounts, on_failure, on_success and on_exit values should be supplied as url query escaped JSON strings.
+
+# PUT /rest/v1/upload/
+
+Upload files to the machine where the manager is running.
+
+When you add jobs you can specify the path to a "cloud_script", but the file must exist at that path on the machine where the manager is running. Before adding such a job, you can upload your file to the manager's machine first using this endpoint.
+
+To specify a path relative to the home directory, you can use tilda. Eg:
+
+``` console
+$ https_proxy='' curl --cacert ~/.wr_development/ca.pem https://localhost:11302/rest/v1/upload/?path=~/my_cloud_script -H "Authorization: Bearer Mbg3vfN0xo-BrabfkdX-3u_s4X4BoKwXNQOGyzmiCz" --upload-file my_cloud_script
+
+{"path":"/home/ubuntu/my_cloud_script"}
+
+$ https_proxy='' curl --cacert ~/.wr_development/ca.pem https://localhost:11302/rest/v1/jobs/ -H "Content-Type: application/json" -H "Authorization: Bearer Mbg3vfN0xo-BrabfkdX-3u_s4X4BoKwXNQOGyzmiCz" -X POST -d '[{"cmd":"cat /tmp/file_created_by_my_cloud_script","cloud_script":"~/my_cloud_script"}]'
+```
+
+Possible url query parameters are:
+
+* **path=[string]** : path to save the uploaded file to. Can be prefixed with tilda to specify a path relative to the home directory; otherwise should be an absolute path. If not supplied, a random unique path is chosen for you. 
+
+The server will return a JSON string describing a map with the key "path" and a value of the absolute path of the uploaded file.
 
 # GET /rest/v1/warnings/
 
