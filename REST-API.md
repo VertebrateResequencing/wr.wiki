@@ -137,7 +137,7 @@ URL query parameters define default properties of jobs, and have the same names 
 
 # PUT /rest/v1/upload/
 
-Upload files to the machine where the manager is running.
+Upload files to the machine where the manager is running. It is not intended that you use this for many files or large files!
 
 When you add jobs you can specify the path to a "cloud_script", but the file must exist at that path on the machine where the manager is running. Before adding such a job, you can upload your file to the manager's machine first using this endpoint.
 
