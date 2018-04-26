@@ -153,7 +153,7 @@ $ https_proxy='' curl --cacert ~/.wr_production/ca.pem https://localhost:11302/r
 
 Possible url query parameters are:
 
-* **path=[string]** : path to save the uploaded file to. Can be prefixed with tilda to specify a path relative to the home directory; otherwise should be an absolute path. If not supplied, a random unique path is chosen for you. 
+* **path=[string]** : path to save the uploaded file to. Can be prefixed with tilda to specify a path relative to the home directory; otherwise should be an absolute path. If not supplied, a unique path based on a MD5 checksum of the file's contents, rooted in the configured wrmanageruploaddir is chosen for you. 
 
 The server will return a JSON string describing a map with the key "path" and a value of the absolute path of the uploaded file.
 
