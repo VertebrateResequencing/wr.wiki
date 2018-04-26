@@ -125,6 +125,7 @@ Post a JSON string that describes an array of "job" objects with these propertie
 * **cloud_os=[string]**
 * **cloud_username=[string]**
 * **cloud_script=[string]** (path to file on the machine where the manager is running; see the upload endpoint)
+* **cloud_config_files=[string]** (comma seperated list of source:dest config file paths; you can use ~/ prefixes for dest paths that should go to the home directory; source paths must exist on the machine where the manager is running; see the upload endpoint)
 * **cloud_ram=[int]** (in Megabytes; defaults to 1000)
 
 A behaviour object has one of the these key:value pairs:
