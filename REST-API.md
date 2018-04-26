@@ -140,7 +140,7 @@ URL query parameters define default properties of jobs, and have the same names 
 
 Upload files to the machine where the manager is running. It is not intended that you use this for many files or large files!
 
-When you add jobs you can specify the path to a "cloud_script", but the file must exist at that path on the machine where the manager is running. Before adding such a job, you can upload your file to the manager's machine first using this endpoint.
+When you add jobs you can specify the path to a "cloud_script" or to "cloud_config_files", but the files must exist at that path on the machine where the manager is running. Before adding such a job, you can upload your files to the manager's machine first using this endpoint.
 
 To specify a path relative to the home directory, you can use tilda. Eg:
 
