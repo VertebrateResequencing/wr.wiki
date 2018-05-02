@@ -75,6 +75,7 @@ The server will return a JSON string describing an array of job status objects w
 * HomeChanged   bool
 * Behaviours    string
 * Mounts        string
+* MonitorDocker string
 * ExpectedRAM   int (Megabytes)
 * ExpectedTime  float64 (seconds)
 * RequestedDisk int (Gigabytes)
@@ -107,6 +108,7 @@ Post a JSON string that describes an array of "job" objects with these propertie
 * **change_home=[boolean]**
 * **mounts=[slice of mount configs]** (as per the JSON accepted by `wr mount --mount_json`)
 * **req_grp=[string]**
+* **monitor_docker=[string]** (--name or --cidfile of docker container cmd will run, or ? (%3F) to monitor the first docker container to start running after cmd starts to run)
 * **memory=[string]** (int followed by a unit, such as 1G for 1 Gigabyte; defaults to 1G)
 * **time=[string]** (int followed by a unit, such as 1h for 1 hour; defaults to 1h)
 * **cpus=[int]** (defaults to 1)
