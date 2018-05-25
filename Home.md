@@ -69,6 +69,8 @@ If multiple different commands could run on the same machine and access the same
 
 **NB**: Do not try and mount them at the same location: it won't work! Give them unique mount points, but the same cache location.
 
+Unlike `s3cmd`, wr's mount options support "profiles", useful if you need to mount multiple buckets that have different configurations. In your ~/.s3cfg file, after the [default] section add more named sections with the necessary settings, then select the section (or "profile") to use by saying `profile@bucket` when specifying your bucket.
+
 ### Sanger
 
 NPG have put a public bucket together containing lots of reference-related files that you might want to use. Eg. If you will run samtools to do something with cram files you might:
