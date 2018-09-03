@@ -12,7 +12,7 @@ $ wr manager start
 info: wr manager started on localhost:11301, pid 9046
 info: wr's web interface can be reached at https://localhost:11302/?token=Mbg3vfN0xo-BrabfkdX-3u_s4X4BoKwXNQOGyzmiCzM
 
-$ https_proxy='' curl --cacert ~/.wr_production/ca.pem -H "Content-Type: application/json" -H "Authorization: Bearer Mbg3vfN0xo-BrabfkdX-3u_s4X4BoKwXNQOGyzmiCzM" -X POST -d '[{"cmd":"sleep 5 && echo mymsg && false","memory":"5M"},{"cmd":"sleep 5","cpus":1}]' 'https://localhost:11302/rest/v1/jobs/?rep_grp=myid&cpus=2&memory=3G&time=5s'
+$ https_proxy='' curl --cacert ~/.wr_production/ca.pem -H "Content-Type: application/json" -H "Authorization: Bearer Mbg3vfN0xo-BrabfkdX-3u_s4X4BoKwXNQOGyzmiCzM" -X POST -d '[{"cmd":"sleep 5 && echo mymsg && false","memory":"5M","cpus":1},{"cmd":"sleep 5","cpus":1}]' 'https://localhost:11302/rest/v1/jobs/?rep_grp=myid&cpus=2&memory=3G&time=5s'
 
 [{"Key":"58cef10e7a340c3b7fa09ea304a3cb98","RepGroup":"myid","DepGroups":null,"Dependencies":null,"Cmd":"sleep 5 && echo mymsg && false","State":"ready","Cwd":"","CwdBase":"/tmp","HomeChanged":false,"Behaviours":"","Mounts":"","ExpectedRAM":5,"ExpectedTime":5,"RequestedDisk":0,"OtherRequests":null,"Cores":2,"PeakRAM":0,"Exited":false,"Exitcode":0,"FailReason":"","Pid":0,"Host":"","HostID":"","HostIP":"","Walltime":0,"CPUtime":0,"Started":-62135596800,"Ended":-62135596800,"StdErr":"","StdOut":"","Env":null,"Attempts":0,"Similar":0},{"Key":"ea4266bc0fc7dd493caeb2fff1963e4a","RepGroup":"myid","DepGroups":null,"Dependencies":null,"Cmd":"sleep 5","State":"ready","Cwd":"","CwdBase":"/tmp","HomeChanged":false,"Behaviours":"","Mounts":"","ExpectedRAM":3072,"ExpectedTime":5,"RequestedDisk":0,"OtherRequests":null,"Cores":1,"PeakRAM":0,"Exited":false,"Exitcode":0,"FailReason":"","Pid":0,"Host":"","HostID":"","HostIP":"","Walltime":0,"CPUtime":0,"Started":-62135596800,"Ended":-62135596800,"StdErr":"","StdOut":"","Env":null,"Attempts":0,"Similar":0}]
 ```
@@ -104,6 +104,7 @@ Post a JSON string that describes an array of "job" objects with these propertie
 
 * **cmd=[string]** (required)
 * **cwd=[string]** (defaults to /tmp)
+* **rep_grp=[string]** (required, defaults to 'manually_added')
 * **cwd_matters=[boolean]**
 * **change_home=[boolean]**
 * **mounts=[slice of mount configs]** (as per the JSON accepted by `wr mount --mount_json`)
@@ -111,12 +112,11 @@ Post a JSON string that describes an array of "job" objects with these propertie
 * **monitor_docker=[string]** (--name or --cidfile of docker container cmd will run, or ? (%3F) to monitor the first docker container to start running after cmd starts to run)
 * **memory=[string]** (int followed by a unit, such as 1G for 1 Gigabyte; defaults to 1G)
 * **time=[string]** (int followed by a unit, such as 1h for 1 hour; defaults to 1h)
-* **cpus=[int]** (defaults to 1)
+* **cpus=[int]** (**_defaults to 0_**; for normal commands you should set this to 1)
 * **disk=[int]** (in Gigabytes)
 * **override=[int]** (in the range 0..2)
 * **priority=[int]** (in the range 0..255)
 * **retries=[int]** (in the range 0..255)
-* **rep_grp=[string]**
 * **dep_grps=[string array]**
 * **deps=[string array]**
 * **on_failure=[slice of behaviour objects]**
