@@ -138,6 +138,21 @@ A behaviour object has one of the these key:value pairs:
 
 URL query parameters define default properties of jobs, and have the same names as the properties of the "job" object above, except that "cmd" can't be supplied as a default. For dep_grps, deps and env, which normally take string array, provide a comma-separated string. mounts, on_failure, on_success and on_exit values should be supplied as url query escaped JSON strings.
 
+# GET /rest/v1/info/
+
+Get information about the wr manager itself.
+
+The server will return a JSON string describing an object with these properties:
+
+* Addr       string (hostname:port on which the manager is listening)
+* Host       string (host on which the manager is running)
+* Port       string (port on which the manager is listening for command-line clients)
+* WebPort    string (port on which the manager is listening for web clients)
+* PID        int    (process id of the manager)
+* Deployment string (development|production)
+* Scheduler  string (name of the scheduler being used, eg. 'local' or 'openstack' etc.)
+* Mode       string (current state of the manager, either 'started' or 'draining')
+
 # PUT /rest/v1/upload/
 
 Upload files to the machine where the manager is running. It is not intended that you use this for many files or large files!
