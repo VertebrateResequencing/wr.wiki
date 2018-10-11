@@ -138,6 +138,17 @@ A behaviour object has one of the these key:value pairs:
 
 URL query parameters define default properties of jobs, and have the same names as the properties of the "job" object above, except that "cmd" can't be supplied as a default. For dep_grps, deps and env, which normally take string array, provide a comma-separated string. mounts, on_failure, on_success and on_exit values should be supplied as url query escaped JSON strings.
 
+# GET /rest/version/
+
+Get the wr manager's version and the supported API version. (Currently, the manager only supports a single API version.)
+
+This is the only endpoint that doesn't require authentication.
+
+The server will return a JSON string describing an object with these properties:
+
+* Version string (the same as reported by `wr version` on the command line)
+* API     string (an int as a string, eg. "1", that determines the valid address of all other endpoints: this number goes after the "v" in /rest/v)
+
 # GET /rest/v1/info/
 
 Get information about the wr manager itself.
