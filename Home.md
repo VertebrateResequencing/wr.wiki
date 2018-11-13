@@ -39,7 +39,7 @@ If you use docker, you will have to configure it to not conflict with the Sanger
 
 ## S3 Mounts
 
-`wr add` has a --mounts option that lets you mount S3 buckets prior to executing your commands. The mounts option can first be tested with `wr mount`. For this to work, you will need a working `~/.s3cfg` or `~/.aws/credentials` file: if a tool like `s3cmd` works for you, so will `wr mount`. Using --mounts on a cloud deployment will work automagically by copying over your S3 config file(s) to spawned servers.
+`wr add` has a --mounts option that lets you mount S3 buckets prior to executing your commands. The mounts option can first be tested with `wr mount`, which also provides detailed help for the mount options. For this to work, you will need a working `~/.s3cfg` or `~/.aws/credentials` file: if a tool like `s3cmd` works for you, so will `wr mount`. Using --mounts on a cloud deployment will work automagically by copying over your S3 config file(s) to spawned servers.
 
 Mounts can be done a number of different ways, and make the commands you add cleaner and simpler.
 
@@ -57,7 +57,7 @@ Or even nicer:
 
 (Note that for direct use as a working directory like this, we ought to enable caching on the writable target. Without caching we can only do serial writes and for more complicated commands things may not work as expected.)
 
-You could have a text file with many of these short and sweet command lines, and specify the --mounts just once as an option to `wr add`. Performance will also be higher than using `s3cmd` or `s3fs` et al.
+You could have a text file with many of these short and sweet command lines, and specify the --mounts just once as an option to `wr add`. The performance will also be higher than when using `s3cmd` or `s3fs` et al.
 
 If an individual command will read the same data multiple times, enable per-command caching (which gets deleted once the cmd completes):
 
@@ -68,6 +68,8 @@ If multiple different commands could run on the same machine and access the same
     --mount_json '[{"Targets":[{"Path":"inbucket/path","CacheDir":"/tmp/mounts_cache"}]}]'
 
 **NB**: Do not try and mount them at the same location: it won't work! Give them unique mount points, but the same cache location.
+
+wr add's `--mounts` option is a convenience that provides a subset of the possibilities that the `--mount_json` provides, but is easier to use in the typical case: you want all your S3 files available from your command's working directory. If you want them available from sub-directories or elsewhere, you'll need to use `--mount_json`.
 
 Unlike `s3cmd`, wr's mount options support "profiles", useful if you need to mount multiple buckets that have different configurations. In your ~/.s3cfg file, after the [default] section add more named sections with the necessary settings, then select the section (or "profile") to use by saying `profile@bucket` when specifying your bucket, where 'profile' is the name of the desired section.
 
