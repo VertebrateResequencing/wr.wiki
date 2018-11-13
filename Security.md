@@ -45,3 +45,5 @@ It is also presented to you when you're told how to access the web interface, fo
 The REST API guide tells you how to supply the token when using that.
 
 Note that anyone you give the token to, or anyone you enable to read the token file, has access to your manager (if they have network access to where it is running). If there's some kind of security breach and you need to "revoke" a token that's been shared, simply stop and restart the manager.
+
+In the event of the manager crashing, if you start the manager again it will re-use the prior token that was saved to disk (which is normally only deleted on graceful stop), allowing any existing long-running jobs to reconnect. You should not deliberately copy in own token files to get the manager to always use the same token, since this reduces security. However, this may be an option if you have your own way of securely generating and regularly rotating your own tokens (which must conform to the length of token that wr generates).
