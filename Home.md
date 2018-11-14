@@ -4,6 +4,8 @@ The [README.md](https://github.com/VertebrateResequencing/wr/blob/master/README.
 
 A complete from-scratch walkthrough of using wr in OpenStack to carry out a software workflow can be found [[here|OpenStack-Walkthrough]].
 
+Notes on how wr handles disasters such as the manager crashing or its host being destroyed can be found [[here|Recovery]]. 
+
 ## Gotchas
 
 Using `wr` with OpenStack requires that you source your openstack rc file; see `wr cloud deploy -h`.
