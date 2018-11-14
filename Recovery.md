@@ -3,7 +3,7 @@ wr manager maintains the state of all the jobs in your workflow in its on-disk d
 * the manager's database (or its database backup) is still accessible
 * the client token file is still accessible
 * the manager is started on a host with the same IP address as before (or you're using a domain, and you update the domain's IP to point to the server you start the manager on)
-* you start the manager within 24hrs of the disaster
+* you restart the manager within 24hrs of the disaster
 
 The last 3 points are only relevant if jobs were still running when the disaster happened, but the disaster did not affect the runners.
 
