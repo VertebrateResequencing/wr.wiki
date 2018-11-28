@@ -4,7 +4,9 @@ The [README.md](https://github.com/VertebrateResequencing/wr/blob/master/README.
 
 A complete from-scratch walkthrough of using wr in OpenStack to carry out a software workflow can be found [[here|OpenStack-Walkthrough]].
 
-Notes on how wr handles disasters such as the manager crashing or its host being destroyed can be found [[here|Recovery]]. 
+Notes on how wr handles disasters such as the manager crashing or its host being destroyed can be found [[here|Recovery]].
+
+If you're interested in the details of how wr schedules and runs your jobs, you can read about that [[here|Scheduling]].
 
 ## Gotchas
 
