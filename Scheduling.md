@@ -4,6 +4,8 @@ When you add jobs to wr, the manager schedules those jobs to be run in your comp
 
 When you run `wr add`, your commands become "jobs" that are added to a job queue, with a reservation group based on your command's resource requirements. This job queue is held in memory by the manager.
 
+(As a failsafe, the state of jobs is also recorded on disk in an ACID transactional embedded database, which is also where completed jobs are stored permanently.)
+
 ## wr manager
 
 The manager constantly takes these actions:
