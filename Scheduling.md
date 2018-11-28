@@ -52,7 +52,7 @@ To run a command with Y resource requirements:
 
 ## wr runner
 
-Now we're in the sitation that the scheduler has started to run `wr runner` on an OpenStack server somewhere.
+Now we're in the situation that the scheduler has started to run `wr runner` on an OpenStack server somewhere.
 
 It takes these actions:
 
@@ -64,7 +64,7 @@ It takes these actions:
 
 ## wr manager
 
-Back on the manager, when a runner reserves a job, it becomes "reserved" in the manager's queue, which starts a countdown. When the runner sends the message that it started to run the command, it becomes "running" in the manager's queue. When the countdown finishes, the jobs is considered "lost". The countdown is restarted every time the runner "touches" the job.
+Back on the manager, when a runner reserves a job, it becomes "reserved" in the manager's queue, which starts a countdown. When the runner sends the message that it started to run the command, it becomes "running" in the manager's queue. When the countdown finishes, the job is considered "lost". The countdown is restarted every time the runner "touches" the job.
 
 When a job is lost, if the runner manages to eventually touch it again (eg. it couldn't during the countdown due to a temporary networking issue), it will go back to "running" state automatically.
 
