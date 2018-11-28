@@ -37,7 +37,7 @@ Processing the queue involves:
 * Figure out how many Y sized things can fit into remaining resources, based on known quota limits and how much we're currently using or have allocated that we will use.
 * If there's no more space for this Y, loop again.
 * Initiate the running of this command X times.
-* Wait for that running process to allocate or actually use Y resources (but not for the command to finish running, or even start running).
+* Wait for each run initiation to allocate or actually use Y resources (but not for the command to finish, or even start running).
 * Keep looping.
 
 To run a command with Y resource requirements:
