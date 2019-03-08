@@ -76,7 +76,7 @@ change these ones:
 
     cloudflavor: "^m.*$"
     clouddns: "172.18.255.1,172.18.255.2,172.18.255.3"
-    cloudos: "Ubuntu Xenial"
+    cloudos: "Xenial"
     clouduser: "ubuntu"
     cloudram: 2048
 
