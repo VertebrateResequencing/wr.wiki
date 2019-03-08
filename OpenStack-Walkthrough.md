@@ -43,9 +43,7 @@ defined, ask your OpenStack administrator for details on how to access your
 "Horizon" web interface to OpenStack, for which you'll need a user name and
 password.
 
-Once logged in, go to the "Compute" tab, then the "Access & Security" tab and
-finally the "API Access" tab. From there click the "Download OpenStack RC File"
-button. Transfer this file to your linux machine if necessary and source it.
+Once logged in, go to the "Project" tab, then the "API Access" tab. From there click the "Download OpenStack RC File" button. If given a choice, pick the highest version Identity API file. Transfer this file to your linux machine if necessary and source it.
 This might look like:
 
     source ~/[tenancyname]-openrc.sh
