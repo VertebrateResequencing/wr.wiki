@@ -77,6 +77,8 @@ wr add's `--mounts` option is a convenience that provides a subset of the possib
 
 Unlike `s3cmd`, wr's mount options support "profiles", useful if you need to mount multiple buckets that have different configurations. In your ~/.s3cfg file, after the [default] section add more named sections with the necessary settings, then select the section (or "profile") to use by saying `profile@bucket` when specifying your bucket, where 'profile' is the name of the desired section.
 
+**NB**: If you turn on caching and find that commands that read lots of files fail due to being unable to open or read a file, it could be due to you exceeding your open file limit. Increase your limit to some very high value like 131072 by eg. doing `echo 131072 > /proc/sys/fs/file-max`. If using OpenStack, this may mean having to create a new image, or using a `--cloud_script` that sets limit high.
+
 ### Sanger
 
 NPG have put a public bucket together containing lots of reference-related files that you might want to use. Eg. If you will run samtools to do something with cram files you might:
