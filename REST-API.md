@@ -60,7 +60,7 @@ Possible url query parameters are:
 * **std=true** : retrieve any stdout/err of failed jobs
 * **env=true** : retrieve any environment variables the jobs were set to run with
 * **limit=[int]** : group similar jobs together to reduce the number of objects returned, showing this number of jobs per group
-* **state=[delayed|ready|reserved|running|lost|buried|dependent|complete]** : only get the status of jobs in this state (ignored if using job keys for identifiers)
+* **state=[delayed|ready|reserved|running|lost|buried|dependent|complete|deletable]** : only get the status of jobs in this state (ignored if using job keys for identifiers). "deletable" means "not running or complete".
 
 The server will return a JSON string describing an array of job status objects with these properties:
 
@@ -137,6 +137,16 @@ A behaviour object has one of the these key:value pairs:
 * {"run":"unix command line"}
 
 URL query parameters define default properties of jobs, and have the same names as the properties of the "job" object above, except that "cmd" can't be supplied as a default. For dep_grps, deps and env, which normally take string array, provide a comma-separated string. mounts, on_failure, on_success and on_exit values should be supplied as url query escaped JSON strings.
+
+# DELETE /rest/v1/jobs/
+
+Cancel one or more jobs in the queue. To specify which jobs, use the same URL query parameters as for GETting the status. Unlike GET, the state parameter is required, and must be one of:
+
+* **running** : cancelling a running job will schedule it to kill itself; after some time it should become buried.
+* **lost** : cancelling a lost job will confirm that it is really lost, and it will become ready or buried depending on retries.
+* **deletable** : cancelling a deletable job (those that are neither running nor complete) will delete it from the queue. Deletion will silently fail if the job has other jobs depending upon it. You can get around this by simultaneously requesting the deletion of all the jobs in its dependency tree.
+
+Returns the jobs that were successfully cancelled, in the format returned by GET.
 
 # GET /rest/version/
 
