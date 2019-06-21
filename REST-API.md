@@ -122,6 +122,7 @@ Post a JSON string that describes an array of "job" objects with these propertie
 * **on_failure=[slice of behaviour objects]**
 * **on_success=[slice of behaviour objects]**
 * **on_exit=[slice of behaviour objects]**
+* **rerun=[boolean]** (if true and adding a command that previously completed, run it again)
 * **env=[string array]**
 * **cloud_flavor=[string]**
 * **cloud_os=[string]**
