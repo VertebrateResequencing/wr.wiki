@@ -7,7 +7,7 @@ While nextflow has comprehensive support for a wide variety of platforms on whic
 
 wr has excellent LSF and OpenStack support, solving the above issues.
 
-Thus, it is desirable to have Nextflow use wr as an execution backend to run your Nextflow workflows in an LSF cluster or in an OpenStack environment where there is also an S3-compatible object store available.
+Thus, it is desirable to have Nextflow use wr as an execution backend to run your Nextflow workflows in an LSF cluster or in an OpenStack environment (which has an S3-compatible object store available).
 
 Support for wr in Nextflow is still being developed and not yet in a release version of Nextflow. However the work is functional and feature complete. You can use it right now by building Nextflow from [this repository](https://github.com/sb10/nextflow/tree/nf-wr). Just clone it, checkout the `nf-wr` branch, and run `make compile && make pack && make install`. The usable executable will be inside `build/releases/` and be named `nextflow-[...]-all`, where [...] is variable.
 
