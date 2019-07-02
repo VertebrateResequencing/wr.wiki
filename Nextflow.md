@@ -1,4 +1,4 @@
-https://www.nextflow.io is a workflow runner like wr. You might want to use it because of it's easy to write and powerful DSL which can describe workflows in a sharable format. wr, on the other hand, has no native workflow description language; instead you figure out what commands you want to run as part of your workflow yourself, and add them to wr.
+https://www.nextflow.io is a workflow runner like wr. You might want to use it because of its easy to write and powerful DSL which can describe workflows in a sharable format. wr, on the other hand, has no native workflow description language; instead you figure out what commands you want to run as part of your workflow yourself, and add them to wr.
 
 While nextflow has comprehensive support for a wide variety of platforms on which to execute your workflows, there is room for improvement in 2 areas:
 
