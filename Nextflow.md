@@ -62,6 +62,7 @@ Since Nextflow itself has quite significant memory requirements, you may need to
 For example, if `wr manager start -s lsf` tells you:
 
 > INFO[07-04|09:50:44] wr manager v0.18.1-37-g16f06e0 started on 172.17.27.150:46407, pid 23469
+
 > INFO[07-04|09:50:44] wr's web interface can be reached at https://localhost:46408/?token=QBM9zH0bNhV6OZdreKi1BI5DTq72kdWN0Vgaw3bvzF0
 
 Then your nextflow.config should contain:
@@ -107,7 +108,7 @@ cloudflavorsets: "m1;m2"
 clouddns: "172.18.255.1,172.18.255.2,172.18.255.3"
 ```
 
-If you will be using Docker or Singularity containers, or your workflow relies on any other software to be installed, you will also need to to tell wr to use an image you have created that has this software installed, or tell wr to run a script that installs the software on some standard image at boot up time. Beware that Docker's default network does not interfere with the network that wr will create or any other needed network.
+If you will be using Docker or Singularity containers, or your workflow relies on any other software to be installed, you will also need to to tell wr to use an image you have created that has this software installed, or tell wr to run a script that installs the software on some standard image at boot up time. Make sure that Docker's default network does not interfere with the network that wr will create or any other needed network.
 
 If you want to use Singularity containers, this is more complicated than Docker since the images must exist at the same absolute local path on the machine you run Nextflow from, and the machine where the process actually runs. wr will autoscale by creating new instances within OpenStack to run processes as necessary, so while Nextflow may download an image locally, it will not be available on any newly created instance, and processes will fail. One way around this is to pre-download all your required images and store them in S3. Then use a script with wr that mounts this S3 location, eg. `mount.sh`:
 
