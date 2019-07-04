@@ -110,7 +110,10 @@ And your `~/.wr_config.yml` might look like:
 cloudflavor: "^m.*$"
 cloudflavorsets: "m1;m2"
 clouddns: "172.18.255.1,172.18.255.2,172.18.255.3"
+managerdbbkfile: "s3://bucket/wr_backups/db_bk"
 ```
+
+(the managerdbbkfile pointing to a location in S3 means that if for some reason the deployed instance where wr is running goes bad and gets destroyed, you can just deploy again and recover state)
 
 If you will be using Docker or Singularity containers, or your workflow relies on any other software to be installed, you will also need to to tell wr to use an image you have created that has this software installed, or tell wr to run a script that installs the software on some standard image at boot up time. Make sure that Docker's default network does not interfere with the network that wr will create or any other needed network.
 
@@ -197,3 +200,5 @@ Because wr will create the smallest instances possible to run your workflow proc
 You can avoid this possibility completely by adding the `--max_local_cores 0` option to your `wr cloud deploy` command. This will prevent any workflow commands running on the same instance as wr. But your processes themselves may still fail if they try to use more RAM or disk than the instances they are run on have. So do take the time to add conservative resource usage specifications to your workflows. Consider adding 10 more GB of disk space than you think your process needs, since the Operating System itself will use some of the space.
 
 Once your workflow has completed, you can use something like `s3cmd ls -r s3://bucket/nextflow/work` to see all your files. It is not recommended to use `publishDir` in your workflow if at all possible, because S3 does not support symlinks, and so a copy will be forced, which both takes time and doubles your S3 quota usage for your final files.
+
+When you've competed all your workflows, you can clean up by running `wr cloud teardown`.
