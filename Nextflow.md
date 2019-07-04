@@ -121,18 +121,17 @@ cd s3fs-fuse/
 ./configure --with-openssl
 make
 sudo make install
-chmod 600 ~/.passwd-s3fs
 mkdir /home/ubuntu/singularity_cache
 s3fs -o url=https://cog.sanger.ac.uk -o endpoint=us-east-1 -o sigv2,noatime,rw,uid=1000,gid=1000,umask=0002,allow_other mysingularitybucket /home/ubuntu/singularity_cache
 ```
 
 (In the future, `wr cloud deploy` may have an option to mount a bucket for you, making this much easier. Get in touch if you'd like this feature sooner rather than later.)
 
-Deploy using your desired image and/or script:
+Deploy using your desired image and/or script, and mention any config files your script might need (`~/.s3cfg` is copied over by default, but if following the above example, we also need `~/.passwd-s3fs` file for s3fs):
 
 ```
 source ~/my_openstack.rc
-wr cloud deploy -o ubuntu-with-my-software -s mount.sh
+wr cloud deploy -o ubuntu-with-my-software -s mount.sh --config_files '~/.s3cfg,~/.passwd-s3fs'
 ```
 
 Now wr will create instances within OpenStack that run your image and mount your singularity bucket.
