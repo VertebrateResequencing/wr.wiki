@@ -166,7 +166,7 @@ Your workflow should specify inputs and outputs as being in S3. An example workf
 ```
 #!/usr/bin/env nextflow
 
-Channel.fromPath('s3://sb10/nextflow/test_inputs/*.input').set { inputs_ch }
+Channel.fromPath('s3://bucket/inputs/*.input').set { inputs_ch }
 
 process capitalize {
   input:
