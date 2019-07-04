@@ -13,6 +13,157 @@ Support for wr in Nextflow is still being developed and not yet in a release ver
 
 ## Getting Started
 
+For Nextflow to use wr, it must be able to communicate with wr, which means knowing what machine wr is running on, what port it is listening to, and what security token and certificate to use.
+
+If you start (`wr manager start`) or deploy (`wr cloud deploy`) wr from the same machine that you will run Nextflow, and use wr with it's default settings, Nextflow will be able to guess all the details, so you just need to configure Nextflow to use wr, by adding this to your `nextflow.config`:
+
+```
+executor {
+  name='wr'
+}
+```
+
+If you're running wr in the 'development' deployment, change the above to:
+
+```
+executor {
+  name='wr'
+  wr {
+    deployment='development'
+  }
+}
+```
+
+If you've configured wr to use a specific non-default managerweb (eg. 46408), or a non-default managerdir (eg. `/shared/disk/.wr`), (or non-default managertokenfile or managercafile) then change the above to:
+
+```
+executor {
+  name='wr'
+  wr {
+    endpoint='https://localhost:46408'
+    tokenpath='/shared/disk/.wr_production/client.token'
+    cacertpath='/shared/disk/.wr_production/ca.pem'
+  }
+}
+```
+
+One potential issue with this pre-release version of Nextflow is that you may find that using the nextflow executable normally doesn't work. If this is a the case, try `java -jar nextflow [options]` instead.
+
 ## Using it with LSF
 
+From your LSF head node, start wr in LSF mode:
+
+```
+wr manager start -s lsf
+```
+
+Since Nextflow itself has quite significant memory requirements, you may need to run Nextflow via LSF. Since that means Nextflow will run on some unknown machine and not the machine that wr is running on, you must configure the endpoint correctly. When wr starts it tells you that it started on a certain IP:port, and the where the web interface can be reached, which features a port in the address. The endpoint to set will be the IP (or hostname of your LSF head node, if you know that) and the web interface port.
+
+For example, if `wr manager start -s lsf` tells you:
+
+> INFO[07-04|09:50:44] wr manager v0.18.1-37-g16f06e0 started on 172.17.27.150:46407, pid 23469
+> INFO[07-04|09:50:44] wr's web interface can be reached at https://localhost:46408/?token=QBM9zH0bNhV6OZdreKi1BI5DTq72kdWN0Vgaw3bvzF0
+
+Then your nextflow.config should contain:
+
+```
+executor {
+  name='wr'
+  wr {
+    endpoint='https://172.17.27.150:46408'
+  }
+}
+```
+
+Now you can submit your nextflow job as normal, eg:
+
+```
+bsub -o run.o -e run.e -q yesterday -M 8000 -R 'select[mem>8000] rusage[mem=8000]' "./nextflow workflow.nf"
+tail -f run.o
+```
+
 ## Using it with OpenStack
+
+From your local machine, deploy wr to OpenStack. You will need the rc file containing your OpenStack credentials, and may need to configure wr with some essential options. You'll also need a working `~/.s3cfg` file that lets `s3cmd` access your S3 bucket.
+
+For example, at the Sanger institute, your `~/.s3cfg` might look like:
+
+```
+[default]
+access_key = MYACCESSKEY
+secret_key = mysecret
+encrypt = False
+host_base = cog.sanger.ac.uk
+host_bucket = %(bucket)s.cog.sanger.ac.uk
+progress_meter = True
+use_https = True
+```
+
+And your `~/.wr_config.yml` might look like:
+
+```
+cloudflavor: "^m.*$"
+cloudflavorsets: "m1;m2"
+clouddns: "172.18.255.1,172.18.255.2,172.18.255.3"
+```
+
+If you will be using Docker or Singularity containers, or your workflow relies on any other software to be installed, you will also need to to tell wr to use an image you have created that has this software installed, or tell wr to run a script that installs the software on some standard image at boot up time. Beware that Docker's default network does not interfere with the network that wr will create or any other needed network.
+
+If you want to use Singularity containers, this is more complicated than Docker since the images must exist at the same absolute local path on the machine you run Nextflow from, and the machine where the process actually runs. wr will autoscale by creating new instances within OpenStack to run processes as necessary, so while Nextflow may download an image locally, it will not be available on any newly created instance, and processes will fail. One way around this is to pre-download all your required images and store them in S3. Then use a script with wr that mounts this S3 location, eg. `mount.sh`:
+
+```
+sudo apt-get update
+sudo apt-get install -y build-essential git libfuse-dev libcurl4-openssl-dev libxml2-dev mime-support automake libtool pkg-config libssl-dev git
+git clone https://github.com/s3fs-fuse/s3fs-fuse
+cd s3fs-fuse/
+./autogen.sh
+./configure --with-openssl
+make
+sudo make install
+chmod 600 ~/.passwd-s3fs
+mkdir /home/ubuntu/singularity_cache
+s3fs -o url=https://cog.sanger.ac.uk -o endpoint=us-east-1 -o sigv2,noatime,rw,uid=1000,gid=1000,umask=0002,allow_other mysingularitybucket /home/ubuntu/singularity_cache
+```
+
+(In the future, `wr cloud deploy` may have an option to mount a bucket for you, making this much easier. Get in touch if you'd like this feature sooner rather than later.)
+
+Deploy using your desired image and/or script:
+
+```
+wr cloud deploy -o ubuntu-with-my-software -s mount.sh
+```
+
+Now wr will create instances within OpenStack that run your image and mount your singularity bucket.
+
+The next step is to configure Nextflow with your S3 details, and enable docker or singularity if desired. Following the above example where we mount a singularity bucket, `nextflow.config` would look like:
+
+```
+docker.enabled = false
+
+singularity {
+  enabled     = true
+  autoMounts  = false
+  cacheDir = '/home/ubuntu/singularity_cache'
+}
+
+aws {
+    accessKey = 'MYACCESSKEY'
+    secretKey = 'mysecret'
+    client {
+       endpoint = 'https://cog.sanger.ac.uk'
+       signerOverride = "S3SignerType"
+    }
+}
+```
+
+Finally, run Nextflow from the same machine that you did the deploy from, being sure to specify that your working directory is in S3:
+
+```
+./nextflow workflow.nf -w s3://bucket/nextflow/work
+```
+
+If following this Singularity example where the cachDir is specified as `/home/ubuntu/singularity_cache`, this will fail if your local machine does not have that directory (eg. because it is not an Ubuntu machine). Instead you can ssh to the instance that wr first creates during the deploy (it prints out instructions on how to do this ssh), and run nextflow directly within OpenStack.
+
+Because wr will create the smallest instances possible to run your workflow processes, and also run processes on the first instance where wr (and perhaps Nextflow itself) is running, it's important that your workflow specifies how much CPU, RAM and disk each process uses. Otherwise you could end up filling the first instance and killing wr, Nextflow or the whole instance's Operating System.
+
+You can avoid this possibility completely by adding the `--max_local_cores 0` option to your `wr cloud deploy` command. This will prevent any workflow commands running on the same instance as wr. But your processes themselves may still fail if they try to use more RAM or disk than the instances they are run on have. So do take the time to add conservative resource usage specifications to your workflows.
