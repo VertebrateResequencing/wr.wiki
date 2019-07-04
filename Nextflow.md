@@ -161,6 +161,29 @@ aws {
 }
 ```
 
+Your workflow should specify inputs and outputs as being in S3. An example workflow.nf being:
+
+```
+#!/usr/bin/env nextflow
+
+Channel.fromPath('s3://sb10/nextflow/test_inputs/*.input').set { inputs_ch }
+
+process capitalize {
+  input:
+  file x from inputs_ch
+  output:
+  file 'file.output' into outputs_ch
+  script:
+  """
+  cat $x | tr [a-z] [A-Z] > file.output
+  """
+}
+
+outputs_ch
+      .collectFile()
+      .println{ it.text }
+```
+
 Finally, run Nextflow from the same machine that you did the deploy from, being sure to specify that your working directory is in S3:
 
 ```
