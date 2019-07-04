@@ -131,6 +131,7 @@ s3fs -o url=https://cog.sanger.ac.uk -o endpoint=us-east-1 -o sigv2,noatime,rw,u
 Deploy using your desired image and/or script:
 
 ```
+source ~/my_openstack.rc
 wr cloud deploy -o ubuntu-with-my-software -s mount.sh
 ```
 
