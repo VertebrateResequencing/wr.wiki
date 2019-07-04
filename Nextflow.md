@@ -11,6 +11,8 @@ Thus, it is desirable to have Nextflow use wr as an execution backend to run you
 
 Support for wr in Nextflow is still being developed and not yet in a release version of Nextflow. However the work is functional and feature complete. You can use it right now by building Nextflow from [this repository](https://github.com/sb10/nextflow/tree/nf-wr). Just clone it, checkout the `nf-wr` branch, and run `make compile && make pack && make install`. The usable executable will be inside `build/releases/` and be named `nextflow-[...]-all`, where [...] is variable.
 
+Note that you'll need the Java 8 JDK to build Nextflow, and the Java 8 JRE to run Nextflow.
+
 ## Getting Started
 
 For Nextflow to use wr, it must be able to communicate with wr, which means knowing what machine wr is running on, what port it is listening to, and what security token and certificate to use.
