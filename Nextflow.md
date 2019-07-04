@@ -49,6 +49,8 @@ executor {
 
 One potential issue with this pre-release version of Nextflow is that you may find that using the nextflow executable normally doesn't work. If this is a the case, try `java -jar nextflow [options]` instead.
 
+Note also that both wr and Nextflow, by default, use some disk space in your home directory. If that is full, you can configure wr's managerdir to be somewhere else (ideally an ssd, avoiding lustre if performance is a concern, though NFS is fine), and change the capsule cache directory used by Nextflow with `export CAPSULE_CACHE_DIR=/a/disk/with/enough/space`.
+
 ## Using it with LSF
 
 From your LSF head node, start wr in LSF mode:
@@ -163,8 +165,10 @@ Finally, run Nextflow from the same machine that you did the deploy from, being 
 ./nextflow workflow.nf -w s3://bucket/nextflow/work
 ```
 
-If following this Singularity example where the cachDir is specified as `/home/ubuntu/singularity_cache`, this will fail if your local machine does not have that directory (eg. because it is not an Ubuntu machine). Instead you can ssh to the instance that wr first creates during the deploy (it prints out instructions on how to do this ssh), and run nextflow directly within OpenStack.
+If following this Singularity example where the cachDir is specified as `/home/ubuntu/singularity_cache`, this will fail if your local machine does not have that directory (eg. because it is not an Ubuntu machine). Instead you can ssh to the instance that wr first creates during the deploy (it prints out instructions on how to do this ssh), and run nextflow directly within OpenStack. If doing this, be sure to set the endpoint in your `nextflow.config` back to localhost, eg. `endpoint='https://localhost:46408'`.
 
 Because wr will create the smallest instances possible to run your workflow processes, and also run processes on the first instance where wr (and perhaps Nextflow itself) is running, it's important that your workflow specifies how much CPU, RAM and disk each process uses. Otherwise you could end up filling the first instance and killing wr, Nextflow or the whole instance's Operating System.
 
 You can avoid this possibility completely by adding the `--max_local_cores 0` option to your `wr cloud deploy` command. This will prevent any workflow commands running on the same instance as wr. But your processes themselves may still fail if they try to use more RAM or disk than the instances they are run on have. So do take the time to add conservative resource usage specifications to your workflows.
+
+Once your workflow has completed, you can use something like `s3cmd ls -r s3://bucket/nextflow/work` to see all your files.
