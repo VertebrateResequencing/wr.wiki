@@ -61,7 +61,7 @@ From your LSF head node, start wr in LSF mode:
 wr manager start -s lsf
 ```
 
-Since Nextflow itself has quite significant memory requirements, you may need to run Nextflow via LSF. Since that means Nextflow will run on some unknown machine and not the machine that wr is running on, you must configure the endpoint correctly. When wr starts it tells you that it started on a certain IP:port, and the where the web interface can be reached, which features a port in the address. The endpoint to set will be the IP (or hostname of your LSF head node, if you know that) and the web interface port.
+Since Nextflow itself has quite significant memory requirements, you may need to run Nextflow via LSF. Since that means Nextflow will run on some unknown machine and not the machine that wr is running on, you must configure the endpoint correctly. When wr starts it tells you that it started on a certain IP:port, and where the web interface can be reached, which features a port in the address. The endpoint to set will be the IP (or hostname of your LSF head node, if you know that) and the web interface port.
 
 For example, if `wr manager start -s lsf` tells you:
 
