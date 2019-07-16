@@ -202,3 +202,17 @@ You can avoid this possibility completely by adding the `--max_local_cores 0` op
 Once your workflow has completed, you can use something like `s3cmd ls -r s3://bucket/nextflow/work` to see all your files. It is not recommended to use `publishDir` in your workflow if at all possible, because S3 does not support symlinks, and so a copy will be forced, which both takes time and doubles your S3 quota usage for your final files.
 
 When you've competed all your workflows, you can clean up by running `wr cloud teardown`.
+
+### Servers can go "bad"
+
+When executing your workflow, wr may create new OpenStack instances on which to run your Nextflow processes. However it is possible for these servers to go "bad". Going bad means they can no longer be ssh'd to. This could be due to a temporary networking issue, or it could be because the server has crashed.
+
+Because the problem might only be temporary, wr only tells you about the issue, but lets the servers continue to exist and assumes processes are still running on them.
+
+`wr cloud servers` will give you a list of servers that seem bad, and you can investigate them to see what's wrong. If it's not a temporary problem, you should use the `--confirm_dead` option so that wr will know processes are not really running on that server, and can destroy it and create a new server on which to run your process.
+
+If you do nothing, you could end up with lots of bad servers that can't run any processes, but wr thinks it is running all those processes, and so you may find nothing is actually running anymore.
+
+To use Nextflow with wr in Openstack unattended, so that you don't have to keep checking `wr cloud servers`, you could run `wr cloud servers -a -d` in a cron job every hour, to clean up bad servers without investigating them. This could, however, result in the termination of servers that were actually fine (they only seemed bad due to a temporary issue).
+
+In a future version of wr, you may be able to tell wr to automatically confirm bad cloud servers are dead after, say, 30mins of them being bad.
