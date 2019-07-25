@@ -103,7 +103,7 @@ Because putting files in to S3 (ceph) happens at about 40MB/s from an OpenStack 
 
 The following guide assumes you have non-interactive (non-Kerberos) authentication already configured and working on the farm.
 
-First, find a recent image that has the iRods client installed, such as `bionic-WTSI-irodsclient_e49001`.
+First, find a recent image that has the iRODS client installed, such as `bionic-WTSI-irodsclient_e49001`.
 
 Now create an OpenStack-specific version of the environment file that excludes any local paths:
 ```
