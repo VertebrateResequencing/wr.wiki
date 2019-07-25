@@ -103,16 +103,7 @@ Because putting files in to S3 (ceph) happens at about 40MB/s from an OpenStack 
 
 The following guide assumes you have non-interactive (non-Kerberos) authentication already configured and working on the farm.
 
-First, create a bash script with the commands neccessary to install the iRODS client, and enable resolution of Sanger's iRODS servers:
-
-irods.script:
-```
-wget -qO - https://packages.irods.org/irods-signing-key.asc | sudo apt-key add -
-echo "deb [arch=amd64] https://packages.irods.org/apt/ $(lsb_release -sc) main" | sudo tee /etc/apt/sources.list.d/renci-irods.list
-sudo apt-get update
-sudo apt-get install irods-icommands -y
-echo "search sanger.ac.uk internal.sanger.ac.uk" | sudo tee -a /etc/resolv.conf
-```
+First, find a recent image that has the iRods client installed, such as `bionic-WTSI-irodsclient_e49001`.
 
 Now create an OpenStack-specific version of the environment file that excludes any local paths:
 ```
@@ -121,7 +112,7 @@ grep -Ev "plugins|certificate" ~/.irods/irods_environment.json > ~/.irods/irods_
 
 One time only, we need to create an OpenStack-specific iRODS authentication file:
 
-1. `wr cloud deploy --os "Ubuntu Trusty" --config_files '~/.irods/irods_environment.json.openstack:~/.irods/irods_environment.json' --script irods.script`
+1. `wr cloud deploy --os "bionic-WTSI-irodsclient" --config_files '~/.irods/irods_environment.json.openstack:~/.irods/irods_environment.json'`
 2. `ssh -i ~/.wr_production/cloud_resources.openstack.key ubuntu@[ip address from step 1]`
 3. `iinit`
 4. [enter your password and then as quickly as possible - time is important - carry out steps 5-7]
@@ -132,9 +123,9 @@ One time only, we need to create an OpenStack-specific iRODS authentication file
 9. `mv .irodsA ~/.irods/.irodsA.openstack`
 10. `wr cloud teardown`
 
-From now on, when we wish to do iRODS -> S3 copy jobs, we just have to be sure to copy over these irods files to the servers we create, and install the iRODS client on them (currently that means having to use Ubuntu Trusty, since that's what they have built the client for), eg.:
+From now on, when we wish to do iRODS -> S3 copy jobs, we just have to be sure to copy over these irods files to the servers we create, and use the right image, eg.:
 
 1. `wr cloud deploy --config_files '~/.irods/irods_environment.json.openstack:~/.irods/irods_environment.json,~/.irods/.irodsA.openstack:~/.irods/.irodsA,~/.s3cfg'`
-2. `echo "iget /seq/123/123.bam" | wr add --mounts 'cw:s3seq/123' --cloud_os "Ubuntu Trusty" --cloud_script irods.script`
+2. `echo "iget /seq/123/123.bam" | wr add --mounts 'cw:s3seq/123' --cloud_os "bionic-WTSI-irodsclient"`
 
 (Note that this doesn't work without caching turned on because random writes are not supported without caching.)
