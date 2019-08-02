@@ -207,12 +207,8 @@ When you've competed all your workflows, you can clean up by running `wr cloud t
 
 When executing your workflow, wr may create new OpenStack instances on which to run your Nextflow processes. However it is possible for these servers to go "bad". Going bad means they can no longer be ssh'd to. This could be due to a temporary networking issue, or it could be because the server has crashed.
 
-Because the problem might only be temporary, wr only tells you about the issue, but lets the servers continue to exist and assumes processes are still running on them.
+Because the problem might only be temporary, wr initially only tells you about the issue (on its status webpage), but lets the servers continue to exist and assumes processes are still running on them.
 
-`wr cloud servers` will give you a list of servers that seem bad, and you can investigate them to see what's wrong. If it's not a temporary problem, you should use the `--confirm_dead` option so that wr will know processes are not really running on that server, and can destroy it and create a new server on which to run your process.
+If you did nothing, you could end up with lots of bad servers that can't run any processes, while wr thinks it is running all those processes, and so you may find nothing is actually running anymore.
 
-If you do nothing, you could end up with lots of bad servers that can't run any processes, but wr thinks it is running all those processes, and so you may find nothing is actually running anymore.
-
-To use Nextflow with wr in Openstack unattended, so that you don't have to keep checking `wr cloud servers`, you could run `wr cloud servers -a -d` in a cron job every hour, to clean up bad servers without investigating them. This could, however, result in the termination of servers that were actually fine (they only seemed bad due to a temporary issue).
-
-In a future version of wr, you may be able to tell wr to automatically confirm bad cloud servers are dead after, say, 30mins of them being bad.
+There is, however, an `--auto_confirm_dead` option that defaults to 30 mins, which will destroy "bad" servers that remain bad for 30 mins, freeing up resources and letting wr create new healthy servers on which to run your processes. If you notice this happening a lot, you may wish to increase the number of minutes to allow yourself more time to investigate why your servers keep going bad. (It will likely be due to a process using too much memory or disk space.)
