@@ -94,7 +94,7 @@ tail -f run.o
 
 ## Using it with OpenStack
 
-From your local machine, deploy wr to OpenStack. You will need the rc file containing your OpenStack credentials, and may need to configure wr with some essential options. You'll also need a working `~/.s3cfg` file that lets `s3cmd` access your S3 bucket.
+From your local machine, deploy wr to OpenStack. You will need the rc file containing your OpenStack credentials, and may need to configure wr with some essential options. If you don't have your OpenStack image set up mount a shared disk, you'll also need a working `~/.s3cfg` file that lets `s3cmd` access your S3 bucket. The rest of this guide assumes the S3 case, but you can ignore the S3-related advice if using a shared disk.
 
 For example, at the Sanger institute, your `~/.s3cfg` might look like:
 
