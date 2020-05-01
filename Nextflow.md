@@ -9,9 +9,16 @@ wr has excellent LSF and OpenStack support, solving the above issues.
 
 Thus, it is desirable to have Nextflow use wr as an execution backend to run your Nextflow workflows in an LSF cluster or in an OpenStack environment (which has an S3-compatible object store available).
 
-Support for wr in Nextflow is still being developed and not yet in a release version of Nextflow. However the work is functional and feature complete. You can use it right now by building Nextflow from [this repository](https://github.com/sb10/nextflow/tree/nf-wr). Just clone it, checkout the `nf-wr` branch, and run `make compile && make pack && make install`. The usable executable will be inside `build/releases/` and be named `nextflow-[...]-all`, where [...] is variable.
+Support for wr in Nextflow is via the nf-wr plugin, but this is not yet in Maven. Until it is, you can manually build it yourself (requiring the Java 8 JDK):
 
-Note that you'll need the Java 8 JDK to build Nextflow, and the Java 8 JRE to run Nextflow.
+```
+git clone https://github.com/nextflow-io/nf-wr.git
+cd nf-wr
+make assemble
+export NXF_CLASSPATH=$PWD/build/libs/nf-wr-1.0.0.jar
+```
+
+You can then use Nextflow as normal, installed in its usual way. Note that you'll need the Java 8 JDK to build Nextflow, and the Java 8 JRE to run Nextflow.
 
 ## Getting Started
 
@@ -48,8 +55,6 @@ executor {
   }
 }
 ```
-
-One potential issue with this pre-release version of Nextflow is that you may find that using the nextflow executable normally doesn't work. If this is a the case, try `java -jar nextflow [options]` instead.
 
 Note also that both wr and Nextflow, by default, use some disk space in your home directory. If that is full, you can configure wr's managerdir to be somewhere else (ideally an ssd, avoiding lustre if performance is a concern, though NFS is fine), and change the capsule cache directory used by Nextflow with `export CAPSULE_CACHE_DIR=/a/disk/with/enough/space`.
 
