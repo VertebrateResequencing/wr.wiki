@@ -22,6 +22,9 @@ wr is written in the [Go](https://golang.org) programming language. If you're fa
 8. wr uses [Go modules](https://blog.golang.org/using-go-modules) for dependency management
 9. wr uses [Go Convey](https://github.com/smartystreets/goconvey/wiki) for its tests. You should add tests for your changes, and `make test` and `make race` should pass afterwards.
 
+### Clean Code
+In addition to some of the above resources that describe how to write effective idiomatic Go, where applicable, ["clean code"](https://gist.github.com/wojteklu/73c6914cc446146b8b533c0988cf8d29) ideas should be used. There's an official [book](https://learning.oreilly.com/library/view/clean-code/9780136083238/) and video series.
+
 ## Git & GitHub
 To get wr's source code, make changes and contribute them back, you'll need to use Git and make GitHub pull requests.
 
