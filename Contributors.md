@@ -18,7 +18,7 @@ wr is written in the [Go](https://golang.org) programming language. If you're fa
 4. wr is written in idiomatic Go, so you must write [effectively](https://golang.org/doc/effective_go.html)
 5. Avoid the common things brought up during [code reviews](https://github.com/golang/go/wiki/CodeReviewComments)
 6. Have a read through everything linked in [this post](https://medium.com/@dgryski/idiomatic-go-resources-966535376dba) and aim for high quality Go code
-7. You must de-lint your code before submitting it, by running `make lint` and getting no output
+7. You must de-lint your code before submitting it, confirmed by running `make lint` and getting no output
 8. wr uses [Go modules](https://blog.golang.org/using-go-modules) for dependency management
 9. wr uses [Go Convey](https://github.com/smartystreets/goconvey/wiki) for its tests. You should add tests for your changes, and `make test` and `make race` should pass afterwards.
 
