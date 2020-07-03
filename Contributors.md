@@ -9,6 +9,19 @@ Before developing for wr, it's useful to have the context of what it does and ho
 4. If you've got an S3 bucket, try adding jobs that use wr's built-in S3 mounting
 5. If you've got an OpenStack environment, try following the full [OpenStack walkthrough](https://github.com/VertebrateResequencing/wr/wiki/OpenStack-Walkthrough)
 
+## Go
+wr is written in the [Go](https://golang.org) programming language. If you're familiar with just about any other language, including scripting languages like Perl or Python, you should be able to get up-to-speed on Go pretty quickly.
+
+1. To learn Go, work through the [docs](https://golang.org/doc/).
+2. In particular, try taking the [tour](https://tour.golang.org/welcome/1)
+3. And go through the basics of [coding](https://golang.org/doc/code.html)
+4. wr is written in idiomatic Go, so you must write [effectively](https://golang.org/doc/effective_go.html)
+5. Avoid the common things brought up during [code reviews](https://github.com/golang/go/wiki/CodeReviewComments)
+6. Have a read through everything linked in [this post](https://medium.com/@dgryski/idiomatic-go-resources-966535376dba) and aim for high quality Go code
+7. You must de-lint your code before submitting it, by running `make lint` and getting no output
+8. wr uses [Go modules](https://blog.golang.org/using-go-modules) for dependency management
+9. wr uses [Go Convey](https://github.com/smartystreets/goconvey/wiki) for its tests
+
 ## Git & GitHub
 To get wr's source code, make changes and contribute them back, you'll need to use Git and make GitHub pull requests.
 
