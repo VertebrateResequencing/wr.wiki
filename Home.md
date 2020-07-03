@@ -8,6 +8,8 @@ Notes on how wr handles disasters such as the manager crashing or its host being
 
 If you're interested in the details of how wr schedules and runs your jobs, you can read about that [[here|Scheduling]].
 
+If you'd like to contribute to wr's development, follow [this guide](https://github.com/VertebrateResequencing/wr/wiki/Contributors).
+
 ## Gotchas
 
 Using `wr` with OpenStack requires that you source your openstack rc file; see `wr cloud deploy -h`.
