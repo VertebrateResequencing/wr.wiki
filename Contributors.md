@@ -31,8 +31,10 @@ To get wr's source code, make changes and contribute them back, you'll need to u
 4. Clone your GitHub fork to your development machine
 5. Create a branch for any piece of work you start on, based on the develop branch
 6. Add the main wr repository as an "upstream" remote, and keep your branch up-to-date with upstream changes by rebasing your changes on top
-7. Add tests for any code you change or add
+7. Add tests for any code you change or add, and make sure `make lint` returns nothing
 8. Commit and push your changes to your github fork
 9. Submit a pull request to the main wr repository, being sure to compare against the develop branch
 
+## What to work on
+There are many open issues and a solution for any of them would be welcome. You can use the [project board](https://github.com/VertebrateResequencing/wr/projects/1) which lists the issues in priority order (most important at the top of each column).
 
