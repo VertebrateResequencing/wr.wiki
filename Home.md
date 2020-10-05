@@ -1,6 +1,6 @@
 # Welcome to the wr wiki!
 
-The [README.md](https://github.com/VertebrateResequencing/wr/blob/master/README.md) contains a basic starting guide for using `wr`, and as explained there, `wr` itself has detailed help texts for advanced usage.
+The [README.md](https://github.com/VertebrateResequencing/wr/blob/master/README.md) contains a basic starting guide for using `wr`, and as explained there, `wr` itself has detailed help texts for advanced usage. To chat with the developers and get help or discuss feature requests, join us on [gitter](https://gitter.im/wtsi-wr).
 
 A complete from-scratch walkthrough of using wr in OpenStack to carry out a software workflow can be found [[here|OpenStack-Walkthrough]].
 
