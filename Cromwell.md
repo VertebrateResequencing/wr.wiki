@@ -39,6 +39,7 @@ backend {
         echo "/usr/bin/env bash ${script}" | wr add \
              --cwd ${wr_cwd} \
              --cwd_matters \
+             --on_failure '[{"run":"write_cromwell_rc_file.sh"},{"remove":true}]'
              --cloud_script ${wr_cloud_script} \
              --cloud_os ${wr_cloud_os} \
              --cloud_flavor ${wr_cloud_flavor} \
@@ -73,6 +74,28 @@ backend {
   }
 }
 
+```
+
+Where `write_cromwell_rc_file.sh` is an executable bash script in your PATH that will create the rc files that Cromwell needs in the case that a wr runner is forcibly killed before Cromwell can create its rc file:
+
+```
+#!/bin/bash
+export cwd=$PWD
+echo search rc file in cwd: $cwd
+attempt_dir=$(ls -d $cwd/* | grep attempt- | tail -n 1)
+echo attempt_dir: $attempt_dir
+if [ ! -z "$attempt_dir" ]
+then
+    export cwd=$attempt_dir
+fi
+if test -f $cwd/execution/rc; then
+    echo rc file already present at ${cwd}/execution/rc
+    cat ${cwd}/execution/rc
+else
+    echo write rc file to $cwd/execution/rc
+    echo 1 > $cwd/execution/rc
+    echo 1 > $cwd/execution/wr.failure
+fi
 ```
 
 There may be other ways of configuring things, eg. hardcoding values without the need to pass options in from your WDL files. Ideally you should also pass the `-i` option to `wr add`, with a value that is unique to a particular execution of a workflow, so that you can use `wr status -i <unique value>` later on to get status and stats on that execution.
